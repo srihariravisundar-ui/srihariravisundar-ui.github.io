@@ -4,10 +4,10 @@
 ```
 Home (#top)
 ├── Work (#work): one list, filters, label on every card
-│   ├── Products:     PayDay · Osai Kekkudho · Show Caller · Handdy
+│   ├── Products:     PayDay · Osai Kekkudho · Breakthroughs · Handdy · Show Caller
 │   ├── Case studies: Beacon Inc · OutReach
-│   └── Projects:     PK Live · PK Final · Antano & Harini · Identities · Covers & posters · Photography · Architecture
-├── Playground (#playground): Mobile UI · Web · Live visuals (+ playable shaders) · Drawings
+│   └── Projects:     PK Live · PK Final · Antano & Harini · Architecture
+├── Playground (#playground): Play (shaders + from the shows) · Illustration · Posters · Covers & key art · Identity & print · Photography
 ├── About (#about): story, how I work, experience, tools, résumé, portfolio-PDF request
 └── Résumé PDF: in the tab bar (CV↓), on Home, About and the end of every work page
 Contact: a footer on every screen (email + Copy)
@@ -29,7 +29,7 @@ Every work page ends with "Next product/case study/project", "All work" and "Ré
 - **Project**: header → context in under 60 words + small fact strip → the work, big → credits → next. No invented process.
 
 ## Routing
-One HTML page. Every screen is an `<article>` with an id; the URL hash opens it (`#work`, `#payday`, `#pk-live` …). Work pages slide in over Home; closing returns to the screen you came from, with the Work filter kept. Planned for GitHub: also export one real HTML file per work, for search engines and clean share previews.
+One HTML page. Every screen is an `<article>` with an id; the URL hash opens it (`#work`, `#payday`, `#pk-live` …). A hash that names a section inside a page (`#pg-posters`, `#payday-run`) opens that page and scrolls to the section. Work pages slide in over Home; closing returns to the screen you came from, with the Work filter kept. Planned for GitHub: also export one real HTML file per work, for search engines and clean share previews.
 
 ## Folder
 ```
@@ -71,7 +71,8 @@ It prints `built 14` (the number of work pages). Python 3 only, no packages need
 | Logos on cards and headers | `LOGO`; marquee logos `MLOGO` |
 | Home picks | `FEATURED`, `MORE`, `DO`, `team` (Worked with) |
 | Timeline | `ROLES`, `WORKT` |
-| Playground screens | `MOB`, `WEB`, `LIVE` |
+| Playground art (sections, series, captions) | `build/art.py`: `SECTIONS`; shader names and lines: `SHADERS` |
+| Playground "From the shows" | `LIVE` in build.py |
 | Page title, description, search words, social preview, JSON-LD | `HEAD` |
 
 ## Add a new work

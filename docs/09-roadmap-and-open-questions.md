@@ -1,5 +1,8 @@
 # Roadmap and open questions
 
+## Status (14 Dec 2026)
+Live on GitHub Pages (srihariravisundar-ui.github.io). Rework v27: Handdy, Breakthroughs and PayDay rewritten around the product (what it is, what was wrong, the decisions); PayDay pay-run rebuild (stepper vs accordion); Breakthroughs is now a Product; Playground rebuilt as the art and play space with uncropped, captioned series; Osai numbers and session cities fixed. Still to add: Figma before/after images for Handdy (timesheet iterations) and Breakthroughs (old home vs v3), once figma.com is allowed for downloads.
+
 ## Status (4 Dec 2026)
 Preview v26. Home rebuilt: full-screen logo scatter; What I do (icons, arrows into a filtered Work list) above Selected work; Selected work = PayDay, Osai Kekkudho, Breakthroughs, Handdy as small cards plus a big "All work" door; More work as a drifting carousel; timeline with the work inside each role (Handdy as its own role); Worked with = real collaborators only; a warmer About with just the résumé; contact with email, Instagram and LinkedIn on every screen. Breakthroughs and Handdy now have case studies with real screens.
 
@@ -20,9 +23,9 @@ Preview v26. Home rebuilt: full-screen logo scatter; What I do (icons, arrows in
 ## Open questions for Srihari
 1. Title: keep "UI/UX & Experience Designer", or "Product & Experience Designer"?
 2. PayDay: team size; any numbers or client feedback; which captured screens my PM approved; "PayDay" or "Payday"; what I'd do next.
-3. Osai Kekkudho: my part in album art, sleeve, card, site, portal UX, walkthrough, sessions; did Zaytricks build from my designs; is the spelling Zaytricks or Zaytrics; correct sales numbers (488 vs 273 + 167 = 440); Edition 2 status; session cities; are the Blender packaging variants for this album?
-4. Handdy: what it monitors, who uses it, did the redesign ship.
-5. Breakthroughs and B!G Education: shipped or not, my role, dates.
+3. Osai Kekkudho: my part in album art, sleeve, card, site, portal UX, walkthrough, sessions; did Zaytricks build from my designs; is the spelling Zaytricks or Zaytrics; correct sales numbers (the page now shows only 273 online + 167 at sessions; the old 488 total was removed because it didn't add up); Edition 2 status; are the Blender packaging variants for this album? Are the listening-session posters (tk-*) mine? (They show a phone number, so they'd need blurring.)
+4. Handdy: team size and any numbers since launch.
+5. B!G Education: what it is, my role, dates. (Breakthroughs v3 confirmed live.)
 6. Beacon: was it built? (permission to show confirmed 14 Dec 2026)
 7. Which of the 18 shaders are fully mine?
 8. Are the LMS screens, the Kaizen logo system and the Satya storyboards mine?

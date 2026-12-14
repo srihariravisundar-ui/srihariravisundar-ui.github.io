@@ -7,13 +7,14 @@ Portfolio website of Srihari Ravisundar (Yaali), UI/UX & Experience Designer. Re
 cd build && python3 build.py ../site      # prints "built N"
 ```
 - Generated: `site/index.html` (full page) and `site/page.html` (body only). Never hand-edit them; edit `build/*.py` and `site/assets/**` instead.
-- Content lives in `build/cases.py` (helpers + most work pages) and `build/live.py` (interactive rebuilds). Site structure, labels, Home, Work, Playground, About, timeline and `<head>` are in `build/build.py`.
+- Content lives in `build/cases.py` (helpers + most work pages), `build/live.py` (interactive rebuilds) and `build/art.py` (Playground art and shader names). Site structure, labels, Home, Work, Playground, About, timeline and `<head>` are in `build/build.py`.
 - CSS: `app.css` → `case.css` → `live.css` → `home.css` → `site.css` (load order matters; put new overrides in `site.css`).
 
 ## Rules
 - Keep the design: black, minimal, app-like, Inter Tight + JetBrains Mono, floating tab bar, no rounded corners in layout blocks, colour only from the work.
 - Never invent facts about the work. Items marked *(confirm)* in `docs/05-work-catalogue.md` are unconfirmed. Ask Srihari.
-- Labels: Product = shipped (PayDay, Osai Kekkudho, Show Caller, Handdy); Case study = in depth, not confirmed live (Beacon, OutReach); Project = the rest.
+- Labels: Product = shipped (PayDay, Osai Kekkudho, Breakthroughs, Handdy, Show Caller); Case study = in depth, not confirmed live (Beacon, OutReach); Project = the rest.
+- Art (illustration, posters, covers, identities, photography) lives in Playground, in `build/art.py`. Never crop a piece; every piece gets a title and, where known, who it was for and the year.
 - Copy: warm, plain, specific; follow `docs/06-writing-voice.md`. No job-seeking lines.
 - Shaders: Playground only, through the shared `isf.js` context. Never a second WebGL context, never behind the Home hero.
 - Anything that reads image pixels needs a fallback (see `logo-grid.js`), because the claude.ai preview can block canvas read-back.

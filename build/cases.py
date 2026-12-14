@@ -40,6 +40,13 @@ def split(src, inner, flip=False, fit=False):
     return f'<div class="split{" flip" if flip else ""}"><div class="im{" fit" if fit else ""}">{img(src)}</div><div class="tx rv">{inner}</div></div>'
 
 
+def chain(cols, cls=""):
+    # columns read left to right, each step leading to the next
+    n = len(cols)
+    return (f'<div class="smap chain {cls} rv" style="--n:{n}">' + "".join(
+        f'<div class="sm-col"><b>{t}{"<i>→</i>" if i < n - 1 else ""}</b>' + "".join(f"<span>{x}</span>" for x in xs) + "</div>" for i, (t, xs) in enumerate(cols)) + "</div>")
+
+
 def show(slug, sid, label, no, date, city, venue, cover, did, story, gallery, mos=False, light=False):
     """One chapter per show: a full-bleed photo, what I did there, then the pictures."""
     inner = (f'<div class="rv"><span class="lbl">Show {no} · {date}</span><h3>{city}</h3><p class="venue">{venue}</p>'
@@ -155,40 +162,27 @@ def show_caller(slug):
     return S
 
 
-def osai(slug):
-    S = []
-    S.append(sec(slug, "record", "The record", '<div class="rec"><div class="disc" style="--label:url(../img/ok/album-art.webp)" aria-hidden="true"></div><div class="w rv" style="padding-top:40px;padding-bottom:40px"><span class="lbl">Album · edition · platform</span><h3>Every record is also a key.</h3><p class="t">Pradeep Kumar\'s album on vinyl. Inside every sleeve is a card with a key that mints its owner a personal listening licence, so the record lives on their phone too.</p>'
-        + ledger([("Role", "Art direction · album art · packaging · minting experience · site design"), ("Client", "Pradeep Kumar / Poorvaa"), ("Built with", "Zaytrics (development)"), ("Platform", "Internet Computer · IPFS · Shopify"), ("Live", '<a href="https://osaikekkudho.com" target="_blank" rel="noopener">osaikekkudho.com</a>')]) + "</div></div>"))
-    A = [("A1", "The listener", "Mostly streams and has never used a crypto wallet, but wants the record to play on their phone too.", "who"),
-         ("A2", "Session hosts", "Run listening sessions in cafés and studios, often without reliable Wi-Fi.", "who"),
-         ("A3", "The label", "Needs numbered editions it can track across cities and sales channels.", "who"),
-         ("A4", "Wallets scare people off", "Seed phrases and wallet apps lose most buyers at step one.", "challenge")]
-    B = [("B1", "Passkeys, not seed phrases", "Sign in with a phone, Google or Apple. No wallet app to install.", "how"),
-         ("B2", "The card is the manual", "Four steps printed inside the card next to that copy's own key, and the same steps as a swipe walkthrough on Instagram.", "how"),
-         ("B3", "One key per copy", "Each card carries a QR code and a 6-digit key, generated per edition. Edition 2 runs from 501 to 1000.", "how"),
-         ("B4", "Check-in without Wi-Fi", "A small offline tool loads the guest list, searches, checks people in and exports.", "how")]
-    side = lambda name, rows: f'<div class="side"><h4>{name}</h4>' + "".join(f'<div class="trk rv"><span class="n">{n}</span><div><b>{t}</b><p>{p}</p></div><span class="d">{d}</span></div>' for n, t, p, d in rows) + "</div>"
-    S.append(sec(slug, "sides", "Side A / B", '<div class="w pad" style="display:grid;gap:48px">' + side("Side A · The problem", A) + side("Side B · The answer", B) + "</div>"))
-    S.append(sec(slug, "card", "The card", strip([("ok/card-outside.webp", "Imprint card, outside"), ("ok/card-inside.webp", "Inside: four steps and the copy's key")], "fit")))
-    S.append(sec(slug, "flow", "The flow", '<div class="w pad">' + head("The flow", "From sleeve to phone in four steps.") + dg("""vinyl ─▶ gatefold ─▶ <i>digital imprint card</i>  (QR + 6-digit key)
-                          │
-                          ▼
-         osaikekkudho.com/portal ─▶ sign in with a passkey
-                          │
-                          ▼
-              <i>mint</i> · one per copy · not transferable
-                          │
-                          ▼
-                  the album plays on any device""") + "</div>"))
-    S.append(sec(slug, "phones", "Walkthrough", strip([("ok/site-2.webp", "Site on mobile"), ("ok/mint-1.webp", "Walkthrough, slide 1"), ("ok/mint-5.webp", "Keep your identity number"), ("ok/site-1.webp", "FAQ")])))
-    S.append(sec(slug, "caveats", "Caveats", '<div class="w pad">' + head("Caveats", "Little details that mattered.") + '<div style="height:28px"></div>' + notes([
-        ("A licence, not a collectible.", "The imprint is soulbound: it stays with its owner and can't be resold, so it's about listening, not flipping."),
-        ("Keep your identity number.", "New buyers have to save their Internet Identity number; the walkthrough has a slide just for that."),
-        ("Two systems, one purchase.", "Shopify handles the sale and shipping; the Internet Computer site handles the licence. The card ties them together.")]) + "</div>"))
-    S.append(sec(slug, "results", "Results", '<div class="w" style="padding-bottom:96px">' + numrow([("488", "Edition 1 copies placed by 25 Sep 2025"), ("273", "sold online"), ("167", "sold at listening sessions"), ("5", "regions with sessions")]) + '<div style="height:48px"></div>' + credits([("Pradeep Kumar", "artist"), ("Poorvaa", "label"), ("Zaytrics", "development"), ("Internet Computer", "platform")]) + "</div>"))
-    S.append(sec(slug, "sessions", "Sessions", band("ok/sessions.webp", head("Listening sessions", "Chennai, Bengaluru, Canada, Australia, Singapore–Malaysia."), "from 12 Jul 2025")))
-    S.append(sec(slug, "art", "Artwork", mosaic([("ok/centre-label.webp", "Centre labels, A and B", "t"), ("ok/art-1.webp", "Campaign art", "t"), ("ok/album-art.webp", "Album art", "w")])))
-    return S
+def pay_run():
+    """The pay run, rebuilt: the stepper that shipped, and the accordion it beat."""
+    steps = [("Retro pay", "Back pay first", "Pay owed from earlier months is settled before this month's run, so the run starts from the right numbers.",
+              '<div class="pr-rows"><div><span>Arrears found</span><b>12 employees</b></div><div><span>Months covered</span><b>Aug – Sep</b></div><div><span>Status</span><b class="ok">Settled into this run</b></div></div>'),
+             ("Pay run", "Everyone, calculated", "Every employee's gross pay, deductions and net pay is calculated for the period.",
+              '<div class="pr-rows"><div><span>Employees processed</span><b>248 / 248</b></div><div><span>New hires · exits · holds</span><b>6 · 2 · 1</b></div><div><span>Status</span><b class="ok">Run complete</b></div></div>'),
+             ("Pre-payment", "Check the money before it moves", "The whole pay-out, split the way it will leave: bank transfer, cheque and cash. If anything looks wrong, roll back.",
+              '<div class="pr-split"><div style="--v:86"><span>Bank transfer</span><b>86%</b></div><div style="--v:9"><span>Cheque</span><b>9%</b></div><div style="--v:5"><span>Cash</span><b>5%</b></div></div>'
+              '<div class="pr-btns"><button type="button" class="pr-ghost" data-rollback>Rollback</button><button type="button" class="pr-main" data-next>Request Authorization</button></div>'),
+             ("Approval", "Signed off, then paid", "Nothing is paid until the run is authorised. Once it is, the results come back as cards.",
+              '<div class="pr-rows"><div><span>Authorisations</span><b>2 of 2</b></div><div><span>Status</span><b class="ok">Approved · ready to pay</b></div></div>')]
+    lis = "".join(f'<li><button type="button" data-go="{i}"><i>{i+1}</i>{t}</button></li>' for i, (t, _, _, _) in enumerate(steps))
+    panes = "".join(f'<div class="pr-pane" data-pane="{i}"><b>{h}</b><p>{d}</p>{body}</div>' for i, (_, h, d, body) in enumerate(steps))
+    acc = "".join(f'<details class="pr-acc"{" open" if i == 0 else ""} data-acc="{i}"><summary><i>{i+1}</i>{t}</summary><div><p>{d}</p><p class="pr-warn" hidden>This needs {steps[i-1][0].lower() if i else ""} to finish first. An accordion lets you open it anyway.</p></div></details>'
+                  for i, (t, _, d, _) in enumerate(steps))
+    return (f'<div class="pr rv" data-payrun>'
+            f'<div class="pr-top"><span class="k">Pay run · regular monthly · demo</span>'
+            f'<div class="pr-mode" role="tablist"><button type="button" class="on" data-mode="step" aria-pressed="true">Stepper · shipped</button><button type="button" data-mode="acc" aria-pressed="false">Accordion · rejected</button></div></div>'
+            f'<div class="pr-step"><ol class="pr-steps">{lis}</ol>{panes}'
+            f'<div class="pr-nav"><button type="button" class="pr-ghost" data-prev>Back</button><span class="pr-pos"></span><button type="button" class="pr-main" data-next>Finalize &amp; continue</button></div></div>'
+            f'<div class="pr-accs" hidden>{acc}</div></div>')
 
 
 def payday(slug):
@@ -211,15 +205,15 @@ def payday(slug):
         "and every item in a menu has its own level: full access, create, edit, delete or read only.") + '<div style="height:28px"></div>' + ledger([
         ("Super Admin", "Full control of the system, user accounts and settings."), ("Admin", "Employee records, payroll processing and compliance."),
         ("Finance Manager", "Financial transactions and payroll accuracy."), ("Analyst", "Payroll data, reports and insights.")])
-        + '<p class="t" style="margin-top:22px">Each user also gets a start date for their access and their own security PIN. One person can hold more than one role.</p></div>'))
+        + '<p class="t" style="margin-top:22px">Each user also gets a start date for their access and their own security PIN. One person can hold more than one role.</p>'
+        + '<div style="height:36px"></div>' + head("How access is built", "From one menu entry up to a person.")
+        + chain([("Functions", ["What the app can do"]), ("Menu entries", ["Each one set to full access, create, edit, delete or read only"]),
+                 ("Menus", ["Entries grouped the way the app shows them"]), ("Roles", ["A set of menus, with a request group and a business group"]),
+                 ("Users", ["Start and end dates", "A security PIN", "One or more roles"])]) + "</div>"))
     S.append(sec(slug, "run", "The run", '<div class="w pad">' + head("The pay run", "Payroll only works in order.",
         "Back pay from earlier months is settled before the run. The run has to finish before the money is split into bank transfers, cheques and cash. "
         "And all of it is signed off before anyone is paid. It's a highly sequential model, so the run is step-based, and it passes several authorisations before it's submitted and run.")
-        + dg("""<i>retro pay</i>   ─▶ <i>pay run</i>   ─▶ <i>pre-payment</i>    ─▶ <i>approval</i>
-│              │            │                 │
-back pay       every        split into bank   authorised
-settled first  employee     transfer, cheque  before anything
-               calculated   and cash          is paid""")
+        + pay_run() + "<p class=\"k\" style=\"margin-top:14px\">A rebuild of the run with demo figures. Switch to the accordion to see the version I didn't ship.</p>"
         + '<div style="height:40px"></div>' + notes([
         ("A stepper, after an accordion.", "In October 2024 I drew the run both ways. An accordion lets you open any section in any order. A stepper shows all four stages in a line and marks the ones that are done. The model is strictly sequential, so the stepper won."),
         ("Check the money before it moves.", "Before anyone asks for sign-off, the pre-payment screen shows the whole pay-out and how it splits into bank transfers, cheques and cash. Rollback sits right beside Request Authorization."),
@@ -249,32 +243,10 @@ settled first  employee     transfer, cheque  before anything
     return S
 
 
-def simple(slug, say, rows, extra=""):
-    return [sec(slug, "brief", "Brief", intro(say, rows) + extra)]
-
-
 def scroller(items):
     # tall website captures shown in a browser-height window; hover or tap scrolls the page
     return '<div class="scroller rv">' + "".join(
         f'<figure><div class="win"><img src="assets/img/{s}" alt="{c}" loading="lazy"></div><figcaption><b>{c}</b><span>{d}</span></figcaption></figure>' for s, c, d in items) + "</div>"
-
-
-def outreach(slug):
-    S = []
-    S.append(sec(slug, "brief", "Brief", intro(
-        "When a flood hits, help exists. Volunteers, NGOs and doctors are ready, but the people who need them can't find them. <em>OutReach connects the two.</em>",
-        [("Type", "UI/UX study · mobile app concept"), ("Role", "Research · IA · wireframes · UI"), ("Users", "Ages 16 – 65, seeking help or offering it"), ("Context", "Chennai floods, Turkey–Syria earthquake appeal")])))
-    S.append(sec(slug, "problem", "Problem", band("or/brief.webp", head("Problem statement", "Connect people in a disaster with people who can help.", "Information spreads slowly in a disaster, and preparedness is low. Government relief plans exist, but local people are a faster, extra channel if someone organises them."))))
-    S.append(sec(slug, "users", "Users &amp; goals", '<div class="w pad">' + head("Who it serves", "Two kinds of people, one screen.") + '<div style="height:28px"></div>' + notes([
-        ("People who need help", "Report an emergency, find relief nearby and get clear instructions for the situation they're in."),
-        ("People who want to help", "Volunteer, donate to a live campaign or join a relief movement in their area."),
-        ("Everyone, offline too", "Emergency numbers and guides must still work with no mobile data or weak signal.")]) + "</div>"))
-    S.append(sec(slug, "research", "Research", split("or/research.webp", head("Research", "First, I looked at what already exists.", "I reviewed apps doing parts of this job, including 112 India, Shakthi and Red Cross, to see what each user group could and couldn't do in them. None of them put news, volunteering and help requests in one place."), fit=True)))
-    S.append(sec(slug, "structure", "Structure", '<div class="w pad" style="padding-bottom:40px">' + head("Site map", "Three doors from the home screen.", "News, Seek help and Volunteer / Donate. Every emergency action is at most two taps from home.") + "</div>" + '<div class="sheetimg rv"><img src="assets/img/or/sitemap.webp" alt="OutReach site map" loading="lazy"></div>'))
-    S.append(sec(slug, "wireframes", "Wireframes", '<div class="sheetimg rv"><img src="assets/img/or/wireframes.webp" alt="OutReach wireframes" loading="lazy"></div>'))
-    S.append(sec(slug, "system", "System", split("or/guidelines.webp", head("Look &amp; feel", "Calm colours for a stressful moment.", "Dark teal and pale goldenrod keep contrast high without alarm-red everywhere. Raleway for type, and a node-and-links mark for people connecting."), flip=True, fit=True)))
-    S.append(sec(slug, "screens", "Screens", '<div class="sheetimg rv"><img src="assets/img/or/renders.webp" alt="OutReach app screens" loading="lazy"></div>'))
-    return S
 
 
 def architecture(slug):
@@ -290,35 +262,6 @@ def architecture(slug):
         + strip([("arch/rc-sections.webp", "Sections"), ("arch/rc-long.webp", "Long section")], "fit")))
     S.append(sec(slug, "home", "Residence", '<div class="w pad" style="padding-bottom:40px">' + head("Residence interiors · Svaksha Architects", "Warm light, quiet storage.") + "</div>"
         + mosaic([("arch/res-liv1.webp", "Living", ""), ("arch/res-kit02.webp", "Kitchen", ""), ("arch/res-mb1.webp", "Master bedroom", ""), ("arch/res-liv3.webp", "Living", ""), ("arch/res-livdin01.webp", "Dining", ""), ("arch/res-gb1.webp", "Guest bedroom", "")])))
-    return S
-
-
-def covers(slug):
-    S = []
-    S.append(sec(slug, "brief", "Brief", intro(
-        "Album covers, release kits and posters. <em>Each one tries to say what the music or the event feels like before anyone presses play.</em>",
-        [("Role", "Art direction · illustration · design"), ("For", "Independent musicians, bands, events"), ("Includes", "Covers, launch slides, social kits, poster series")])))
-    S.append(sec(slug, "bhor", "Bhor Bhaye", split("cov/bhor-bhaye.webp", head("Journey with Janani · release kit", "One photo, a whole launch.", "Cover, coming-soon, intro and end-credit slides and social handles, all cut from one dark portrait so the release reads as one thing everywhere."))))
-    S.append(sec(slug, "covers", "Covers", mosaic([("cov/dharma.webp", "Dharma", ""), ("cov/mayamma.webp", "Mayamma", ""), ("cov/gajananam.webp", "Gajananam", ""), ("cov/frozen-banana.webp", "Frozen Banana", ""), ("cov/mayamma-2.webp", "Mayamma · alt", ""), ("cov/bhor-bhaye-soon.webp", "Bhor Bhaye · coming soon", "")])))
-    S.append(sec(slug, "posters", "Posters", '<div class="w pad" style="padding-bottom:40px">' + head("Posters", "I like making them in series.", "Fluid 0.01–0.03, Hanging On / Severed Ties, and the Pooch insect pair were each made as sets that hang together.") + "</div>"
-        + mosaic([("cov/fluid-1.webp", "Fluid 0.01", ""), ("cov/fluid-2.webp", "Fluid 0.02", ""), ("cov/fluid-3.webp", "Fluid 0.03", ""), ("cov/hanging-on.webp", "Hanging On", ""), ("cov/severed-ties.webp", "Severed Ties", ""), ("cov/vandu.webp", "Vandu", ""),
-                  ("cov/vettukili.webp", "Vettukili", ""), ("cov/wim-hof.webp", "The Wim Hof Method", ""), ("cov/invasion.webp", "Invasion", ""), ("cov/lettieri.webp", "Mark Lettieri in conversation", ""), ("cov/deathtroll.webp", "Death troll", "")])))
-    return S
-
-
-def photography(slug):
-    S = []
-    S.append(sec(slug, "brief", "Brief", intro(
-        "Band shoots, workshops, food and fashion. <em>Photography is where I learnt to light a subject and wait for the moment.</em>",
-        [("Role", "Photography · creative direction · social creatives"), ("Clients", "Bayleaf · Asoka T · Sruthi Kannath · TPN"), ("When", "2022 –")])))
-    S.append(sec(slug, "kulam", "Project Kulam", band("ph/kulam-sdim7822.webp", head("Project Kulam · May 2022", "A band, a garden and a studio, in one day.", "Outdoors in the grass in daylight, then inside under coloured practicals for each player."), "Band shoot")
-        + mosaic([("ph/kulam-dsc06392.webp", "Guitar", ""), ("ph/kulam-sdim7662.webp", "The garden", ""), ("ph/kulam-sdim7722.webp", "From above", ""), ("ph/kulam-sdim7852.webp", "Drums, pink", ""), ("ph/kulam-sdim7884.webp", "Drums", ""), ("ph/kulam-dsc06492.webp", "Studio", ""),
-                  ("ph/kulam-sdim7864.webp", "Drums, amber", ""), ("ph/kulam-dsc06521.webp", "Studio guitar", ""), ("ph/kulam-sdim7887.webp", "Drums, blue", "")])))
-    S.append(sec(slug, "dmt", "Workshop", strip([("ph/dmt-dsc06745.webp", "DMT with DPT · Backyard Café"), ("ph/dmt-dsc06904.webp", "Facilitator"), ("ph/dmt-dsc06913.webp", "Circle"), ("ph/dmt-dsc06756.webp", "Group")])))
-    S.append(sec(slug, "food", "Bayleaf", '<div class="w pad" style="padding-bottom:40px">' + head("Bayleaf · social creatives", "Food you can almost smell.") + "</div>"
-        + mosaic([("ph/bayleaf-2.webp", "Mishti doi", ""), ("ph/bayleaf-3.webp", "Kathi rolls", ""), ("ph/bayleaf-4.webp", "Loyalty", ""), ("ph/bayleaf-7-2.webp", "Meals for two", ""), ("ph/bayleaf-5.webp", "Dining room", "")])))
-    S.append(sec(slug, "products", "Products", mosaic([("ph/sk-wildflower.webp", "Sruthi Kannath · Wildflower blouse", ""), ("ph/sk-burgundy.webp", "Burgundy", ""), ("ph/sk-chandbali.webp", "Chandbali", ""), ("ph/sk-cherry-pink.webp", "Cherry pink", ""), ("ph/sk-mandala.webp", "Mandala", ""), ("ph/sk-vine-herb.webp", "Vine herb", ""),
-                  ("ph/asoka-1.webp", "Asoka T · festive creative", ""), ("ph/asoka-2.webp", "Asoka T", ""), ("ph/asoka-3.webp", "Asoka T", "")])))
     return S
 
 
@@ -391,67 +334,109 @@ def tp(slug, sid, label, lbl, title, text, shots, flip=False, extra=""):
     return sec(slug, sid, label, f'<div class="w pad"><div class="tp{" flip" if flip else ""}">{tx}{phones(shots, n.strip())}</div></div>')
 
 
+def bt_post():
+    # the app's core post, rebuilt in HTML (the participant's name left out)
+    return ('<div class="btp rv" aria-label="A breakthrough post, rebuilt">'
+            '<div class="btp-h"><span class="btp-av">A</span><div><b>A participant</b><em>Breakthrough</em></div><span class="btp-t">Visible · 1 hour ago</span></div>'
+            '<div class="btp-old"><span>Old pattern</span><p>Not able to explain things properly to anyone.</p></div>'
+            '<div class="btp-new"><span>New behaviour</span><p>With patience, I explained something to a student, with a metaphor that came to me in the flow.</p></div>'
+            '<div class="btp-f"><span>16 likes</span><span>16 comments</span></div></div>')
+
+
 def breakthroughs(slug):
     S = []
     S.append(sec(slug, "brief", "Brief", intro(
-        "Breakthroughs is Antano &amp; Harini's app for the people on their coaching programmes. <em>Version 3 is a UI redesign built around where each person is right now: what's next, where to be, and when it's their turn.</em>",
-        [("Role", "UI/UX designer · UI redesign and interactive prototypes"), ("Company", "Antano &amp; Harini"), ("When", "At Antano &amp; Harini, 2022–24"), ("Platform", "Mobile app"),
-         ("Covers", "Home · journey planner · programme stages · walk-in clinic · stage chat · notifications")])))
-    S.append(tp(slug, "home", "Home", "The home", "The home follows the programme.",
-        "A tag under your photo shows the mode the app is in: Preparation, Priority or Event. In Event Mode the live programme takes over the top of the home, "
-        "with its snippets and the newest video. Your current stage and your place in the queue sit just above the tab bar.",
-        [("bt/home.webp", "Home in Event Mode. Participants' photos blurred.")]))
-    S.append(tp(slug, "journey", "Journey", "Plan your journey", "One question per programme.",
-        "Upcoming programmes sit on the home as cards, and each card asks one thing: are you coming? A programme that runs in several cities lists each city and its dates with its own answer, "
+        "Breakthroughs is the app for people on Antano &amp; Harini's programmes. It does two jobs at once: it's a feed where participants share what changed for them, "
+        "and a guide that walks each person through a programme, before, during and after the event. <em>Version 3 is my redesign, and it's the app that's live today.</em>",
+        [("Role", "UI/UX designer · v3 redesign and interactive prototypes"), ("Company", "Antano &amp; Harini"), ("When", "2022–24"), ("Platform", "Mobile app"),
+         ("Status", "Live. The app runs on this design, with small updates since.")])))
+    S.append(sec(slug, "post", "The post", '<div class="w pad"><div class="tp">' + '<div class="tx">' + head("The product", "Named after its one post.",
+        "A breakthrough post has two parts: the old pattern someone lived with, and the new behaviour that replaced it. Every post is a small before and after, in the participant's own words, "
+        "and the feed fills with them during a programme. Achievements and the community's event photos share the same feed. The tab bar holds the rest: Explore, Solar Voice, EI Flix and Journal.")
+        + '</div><div class="btp-wrap">' + bt_post() + '<p class="k" style="margin-top:14px">The post format, rebuilt. Name left out.</p></div></div></div>'))
+    modes = chain([("Preparation mode", ["Before the event", "Videos to prepare with", "Plan your journey: one answer per programme and city"]),
+                   ("Event mode", ["At the event", "The live programme takes over the top", "Your stage and your place in the queue"]),
+                   ("Walk-In Clinic", ["Its own short flow", "The consent form first", "Then the appointment, date and time of day"])])
+    S.append(sec(slug, "modes", "Modes", '<div class="w pad">' + head("The idea", "The app changes with where you are in the programme.",
+        "The same person needs different things a month before an event, on the day, and at a clinic. So the app has modes. A chip under your name says which one it's in, "
+        "and the home rearranges itself around it. Nobody has to dig for today's task.") + modes + "</div>"))
+    S.append(tp(slug, "home", "Event mode", "Event mode", "On the day, the programme comes first.",
+        "In Event mode the live programme takes over the top of the home, with its snippets and the newest video. Your current stage and your place in the queue sit just above the tab bar.",
+        [("bt/home.webp", "Home in Event mode. Participants' photos blurred.")]))
+    S.append(tp(slug, "journey", "Before", "Preparation mode", "One question per programme: are you coming?",
+        "Upcoming programmes sit on the home as cards, and each card asks one thing. A programme that runs in several cities lists each city with its dates and its own answer, "
         "plus “Not attending any”. Once you answer, the card says so and lets you change your mind. The dates carry a note that they may still move.",
         [("bt/journey.webp", "Plan Your Journey Ahead")], flip=True))
-    S.append(tp(slug, "stages", "Stages", "Programme stages", "Always one next step.",
-        "Each programme is a line of stages. The top shows where you are: what's done, what's now and what comes next. Below it, one card says what has to happen before you can move on, "
-        "with one button to do it. Help, Support and Stage Chat sit on the same screen, so nobody has to leave it to ask.",
-        [("bt/stages.webp", "uP! Diagnostics &amp; Implementation"), ("bt/consent.webp", "Walk-In Clinic, before the first step")]))
-    S.append(tp(slug, "day", "On the day", "On the day", "Your place in the queue, on your phone.",
-        "At the event, the stage card turns into your queue position. The people running the session, the specialists and the queue admin, can talk to you in Stage Chat, "
-        "and a notification tells you when the next session starts and how to get ready for it.",
-        [("bt/queue.webp", "In Diagnostics: queue position"), ("bt/chat.webp", "Stage Chat"), ("bt/notify.webp", "A notification for the next session")], flip=True))
-    S.append(tp(slug, "clinic", "Walk-in clinic", "Walk-in clinic", "Book a slot in three choices.",
-        "The walk-in clinic has its own short flow: pick the appointment, the date and a morning or evening slot. A consent form comes before anything else, "
-        "and leaving halfway warns you that you'd have to start the pre-process again.",
+    S.append(tp(slug, "stages", "Stages", "At the event", "Always one next step, with one button.",
+        "Each programme is a line of stages: done, now and next. Below it, one card says what has to happen before you can move on, such as a self-evaluation or a consent form, with one button to do it. "
+        "Help, Support and Stage Chat sit on the same screen, so nobody has to leave it to ask.",
+        [("bt/stages.webp", "uP! Diagnostics &amp; Implementation"), ("bt/consent.webp", "A form to finish before the next step")]))
+    S.append(tp(slug, "day", "Your turn", "At the event", "Your place in the queue, on your phone.",
+        "During diagnostics, the stage card turns into your queue position. The specialists and the queue admin can reach you in Stage Chat, "
+        "and a notification tells you when your session starts and how to get ready for it.",
+        [("bt/queue.webp", "Queue position"), ("bt/chat.webp", "Stage Chat"), ("bt/notify.webp", "Ready for consultation")], flip=True))
+    S.append(tp(slug, "clinic", "Clinic", "Walk-in clinic", "Consent first, then three choices.",
+        "The walk-in clinic has its own short flow. The consent form comes before anything else. Then you pick the appointment, the date and a morning or evening slot. "
+        "Leave halfway and the app tells you plainly that you'd have to start the pre-process again.",
         [("bt/clinic.webp", "Book your appointment")]))
-    S.append(sec(slug, "notes", "Notes", '<div class="w pad">' + head("What holds it together", "Four rules, every screen.") + '<div style="height:28px"></div>' + notes([
+    S.append(sec(slug, "notes", "Rules", '<div class="w pad">' + head("What holds it together", "Four rules on every screen.") + '<div style="height:28px"></div>' + notes([
         ("One next step.", "Every stage names the one thing to do before the next, with a single button for it."),
         ("Help where you are.", "Stage Chat, Help and Support live on the stage screen itself."),
         ("Say what leaving costs.", "Exiting a form mid-way tells you it restarts your pre-process, and Resume is the main button."),
-        ("Dates can move.", "Programme dates carry a note that they're tentative, and an answer can be reverted.")]) + "</div>"))
+        ("Dates can move.", "Programme dates carry a note that they're tentative, and any answer can be changed.")]) + "</div>"))
     return S
 
 
 def handdy(slug):
+    """Handdy: what the product is, what was wrong, and the four changes that fixed it."""
     S = []
     S.append(sec(slug, "brief", "Brief", intro(
-        "Handdy tracks time and productivity for teams. <em>I redesigned it module by module, so a person can see their own week and a manager can see the whole team, on the same screens.</em>",
-        [("Role", "UI/UX designer · redesign"), ("Company", "Handdy"), ("When", "2024"), ("Platform", "Web app"),
-         ("Covers", "Insights · time and attendance · monitoring · productivity · manage · classification · settings")])))
-    S.append(sec(slug, "insights", "Insights", '<div class="light"><div class="w pad" style="padding-bottom:40px">' + head("Insights", "Four numbers first.",
-        "The dashboard opens on the week: total time worked, productive and unproductive hours, and productivity, each with its change from the week before. Everything under it explains those four numbers.")
-        + '</div><div class="w"><div class="screens rv"><figure>' + img("hd/insights.webp", "Insights, Me") + '</figure></div></div><div class="w" style="padding-top:28px;padding-bottom:80px"><div class="anno rv">'
-        '<div><b>Me or Team</b><span>Every module has the same switch. You see your own data; a manager flips the same screen to the team.</span></div>'
-        '<div><b>Day by day</b><span>Productive, unproductive and neutral time for each day of the week, side by side.</span></div>'
-        '<div><b>Where the time went</b><span>Keystrokes, websites visited, top applications, and screenshots at the bottom.</span></div></div></div></div>'))
-    S.append(sec(slug, "time", "Time", '<div class="w pad" style="padding-bottom:40px">' + head("Time and attendance", "One table, three zooms.",
-        "Timesheets open by day, week or month, consolidated or detailed. The detailed day lays each person's work out as blocks on a timeline; hover one to see the client, task, type, start and end. "
-        "Team, user and business unit filters sit on top, with export on every table.") + '</div><div class="w"><div class="screens two rv">'
+        "Handdy records how a company's working day is spent: hours, attendance, the apps and websites people use. The web app is where all of that gets read. "
+        "<em>It had grown into a sprawl of separate pages, and people struggled to find what they came for. I reorganised it into eight modules and redesigned each one around the few things people actually open it for.</em>",
+        [("Role", "UI/UX designer · full redesign of the web app"), ("Company", "Handdy"), ("When", "2024"), ("Platform", "Web app, fed by Handdy's desktop tracker and mobile app"),
+         ("Status", "Live. Handdy runs on this design today, with small updates since.")])))
+    sysd = dg(
+        "  desktop tracker                  mobile app\n"
+        "  apps · websites · keystrokes     geofenced check-in\n"
+        "  and mouse · screenshots          and location\n"
+        "           │                             │\n"
+        "           └──────────────┬──────────────┘\n"
+        "                          ▼\n"
+        "                     web app  ← where it's read\n"
+        "           ┌──────────────┴──────────────┐\n"
+        "          Me                           Team\n"
+        "   my day, my week,              everyone, against\n"
+        "   my productivity               their shift and projects")
+    S.append(sec(slug, "product", "The product", '<div class="w pad">' + head("The product", "One record of the working day, read two ways.",
+        "Handdy's desktop tracker and mobile app collect the data. The web app turns it into timesheets, attendance and productivity. "
+        "The same screens serve two people: someone checking their own week, and a manager looking across a team. So every module got one switch at the top, Me or Team, "
+        "instead of separate pages for each.") + sysd + "</div>"))
+    mods = [("Insights", ["Me", "Team"]), ("Time &amp; attendance", ["Timesheets", "Attendance", "Who is working today", "Project tracker", "Task tracker"]),
+            ("Monitoring", ["Applications", "Websites", "Keystroke &amp; mouse", "File transfer", "Screenshots", "Geolocation", "USB device log"]),
+            ("Productivity", ["Applications", "Websites", "Categories"]), ("Manage", ["Teams", "Clients", "Projects", "Tasks", "Shift", "Schedule"]),
+            ("Classification", ["Apps &amp; websites", "Categories", "Default"]), ("Leave", ["Leave management"]), ("Settings", ["General settings"])]
+    smap = '<div class="smap hd-map rv">' + "".join(f'<div class="sm-col"><b><i>{i+1:02d}</i>{a}</b>' + "".join(f"<span>{x}</span>" for x in b) + "</div>" for i, (a, b) in enumerate(mods)) + "</div>"
+    S.append(sec(slug, "order", "Order", '<div class="w pad">' + head("01 · Find your way", "Too many pages, so everything got a place.",
+        "The old app grew page by page, with no order to it. I grouped every feature into eight modules in one sidebar. Inside a module, its pages sit as tabs along the top, "
+        "with one filter bar for team, person, time zone and dates. Two clicks reach any page, and you always know which module you're in.") + smap + "</div>"))
+    S.append(sec(slug, "insights", "Essentials", '<div class="light"><div class="w pad" style="padding-bottom:40px">' + head("02 · Essentials first", "Four big numbers, then the detail.",
+        "Insights opens on the week in four numbers: time worked, productive hours, unproductive hours and productivity, each with its change from last week. "
+        "They're set large and bold, so the answer is there before you read anything else. Everything below explains them: day by day, then the apps, websites and screenshots behind the hours.")
+        + '</div><div class="w"><div class="screens rv"><figure>' + img("hd/insights.webp", "Insights, Me") + '<figcaption>Insights · Me</figcaption></figure></div></div><div style="height:80px"></div></div>'))
+    S.append(sec(slug, "timesheet", "Timesheets", '<div class="w pad" style="padding-bottom:40px">' + head("03 · Timesheets as a timeline", "A day you can read at a glance.",
+        "Timesheets went through the most rounds: around ten versions of the week view alone. The first filled every block with colour and printed the project, client and task inside each one. "
+        "It was loud and hard to scan. Version by version, the blocks got quieter: a thin coloured edge for the kind of time, details on hover, weekends marked as week off, and daily totals for work and break hours under every column. "
+        "The final timesheet opens by day, week or month, as a summary or in detail.")
+        + '</div><div class="w"><div class="screens two rv">'
         + f'<figure>{img("hd/timesheet-day.webp", "Timesheets, team, detailed day. Names blurred.")}<figcaption>Team · detailed day</figcaption></figure><figure>{img("hd/timesheet-week.webp", "Timesheets, team, week. Names blurred.")}<figcaption>Team · week</figcaption></figure>'
         + '</div></div>'))
-    S.append(sec(slug, "today", "Today", '<div class="w pad" style="padding-bottom:40px">' + head("Who is working today", "Everyone's status, against their shift.",
-        "Each person shows up as on time, early or late for their shift, and as online, offline, idle or logged in. Colour carries the status, and the word is always there too.")
+    S.append(sec(slug, "today", "Team", '<div class="w pad" style="padding-bottom:40px">' + head("04 · The team, live", "Who's in, measured against their own shift.",
+        "Each person shows as on time, early or late for their own shift, and as online, offline, idle or logged in. "
+        "Colour carries the status, and the word is always written next to it, so it reads without colour too.")
         + '</div><div class="w"><div class="screens rv"><figure>' + img("hd/working-today.webp", "Who is working today. Names blurred.") + '<figcaption>Who is working today</figcaption></figure></div></div>'))
-    S.append(sec(slug, "classify", "Classification", '<div class="w pad" style="padding-bottom:40px">' + head("Productivity classification", "The company decides what counts.",
-        "Before any of it can be measured, someone has to say which apps and websites count as work. Admins mark each one productive, unproductive, neutral or unclassified, by business unit, with categories and a default.")
-        + '</div><div class="w"><div class="screens rv"><figure>' + img("hd/classification.webp", "Productivity classification. Names blurred.") + '<figcaption>Applications and websites</figcaption></figure></div></div>'))
-    S.append(sec(slug, "map", "Structure", '<div class="w pad">' + head("Structure", "Eight modules, one sidebar.", "The sidebar holds the modules; tabs along the top hold the pages inside each one.") + '<div style="height:28px"></div>' + ledger([
-        ("Insights", "Me · Team"), ("Time", "Timesheets · Attendance · Who is working today · Project tracker · Task tracker"),
-        ("Monitoring", "Applications · Websites · Keystroke and mouse · File transfer · Screenshots · Geolocation · USB device log"),
-        ("Productivity", "Applications · Websites · Categories"), ("Manage", "Teams · Clients · Projects · Tasks · Shift · Schedule"),
-        ("Classify", "Applications and websites · Categories · Default classification"), ("Leave", "Leave management"), ("Settings", "General settings")])
-        + '<p class="t" style="margin-top:22px;color:var(--mid)">Names in these screens are blurred.</p></div>'))
+    S.append(sec(slug, "classify", "Classification", '<div class="w pad" style="padding-bottom:40px">' + head("The rule behind the numbers", "The company decides what counts as work.",
+        "Productive and unproductive only mean something once someone defines them. Admins mark every app and website as productive, unproductive, neutral or unclassified, per business unit, with categories and a default. "
+        "It has its own module, so the rules stay in plain sight.")
+        + '</div><div class="w"><div class="screens rv"><figure>' + img("hd/classification.webp", "Productivity classification. Names blurred.") + '<figcaption>Applications and websites</figcaption></figure></div></div>'
+        + '<div class="w" style="padding-top:28px;padding-bottom:90px"><p class="t" style="color:var(--mid);margin:0">Names in these screens are blurred. Client names are kept off this page.</p></div>'))
     return S

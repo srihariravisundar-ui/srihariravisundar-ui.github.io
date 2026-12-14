@@ -99,9 +99,9 @@ def osai2(slug):
     S.append(sec(slug, "card", "The card", _osai_card()))
     S.append(sec(slug, "mint", "Try the mint", _osai_phone()))
     S.append(osai_flow(slug))
-    S.append(sec(slug, "numbers", "Numbers", '''<div class="w pad"><span class="lbl">Edition 1</span><h3 class="nums-h"><b data-count="488">0</b> copies found a home by 25 Sep 2025.</h3>
-  <div class="split-bar rv"><div style="--v:273" class="a"><span>Online</span><b data-count="273">0</b></div><div style="--v:167" class="b"><span>At listening sessions</span><b data-count="167">0</b></div></div>
-  <p class="t dim">Listening sessions ran from 12 July 2025 in Chennai, Bengaluru, Canada, Australia and Singapore–Malaysia.</p></div>'''))
+    S.append(sec(slug, "numbers", "Numbers", '''<div class="w pad"><span class="lbl">Edition 1</span><h3 class="nums-h">How Edition 1 found its owners, by 25 Sep 2025.</h3>
+  <div class="split-bar rv"><div style="--v:273" class="a"><span>Online</span><b data-count="273">273</b></div><div style="--v:167" class="b"><span>At listening sessions</span><b data-count="167">167</b></div></div>
+  <p class="t dim">Listening sessions began on 12 July 2025 in Chennai, then Bengaluru and Auroville, with more in Chennai through April 2026.</p></div>'''))
     S.append(sec(slug, "details", "Details", '<div class="w pad">' + head("Details", "Little things that mattered.") + '<div style="height:28px"></div>' + notes([
         ("A licence, not a collectible.", "The imprint stays with its owner and can't be resold, so it's about listening, not flipping."),
         ("Keep your identity number.", "New buyers have to save their Internet Identity number, so the flow stops once to say so clearly."),

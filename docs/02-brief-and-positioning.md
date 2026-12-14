@@ -26,7 +26,7 @@ Current: **"UI/UX & Experience Designer"** (UI/UX first).
 Warm and friendly, never blunt. The site is also how I build a network and community. No "seeking roles", "open to work" or "hire me" lines. The only availability signal is the small "● Taking on work" mark, top right.
 
 ## Labels for work (shown on every card)
-- **Product**: shipped and used for real. PayDay, Osai Kekkudho, Show Caller, Handdy.
+- **Product**: shipped and used for real. PayDay, Osai Kekkudho, Breakthroughs, Handdy, Show Caller.
 - **Case study**: designed in depth but not (confirmed) live. Beacon Inc (not confirmed built), OutReach (concept).
 - **Project**: everything else. A quick visual read, no invented process.
 
@@ -34,7 +34,8 @@ Warm and friendly, never blunt. The site is also how I build a network and commu
 - Works first. The full archive lives in the downloadable résumé/portfolio PDF, not on one endless page.
 - No shader behind the Home hero: only the interactive Yaali logo and its effects.
 - ISF/GLSL shaders live in Playground (playable), not as wallpaper.
-- Playground is split by medium: Mobile UI · Web · Live visuals. It shows screens from all my work, each linking to its project.
+- Playground is the art and play space (changed 14 Dec 2026, replacing the screens-by-medium idea of 18 Nov): Play (shaders, visuals from the shows) · Illustration · Posters · Covers & key art · Identity & print · Photography. Product screens stay on their product pages. Covers, Identities, Photography and Drawings are no longer Work pages.
+- Product pages lead with the product (what it is, who uses it, what was wrong), not a tour of the screens. Headings name the idea.
 - Timeline stays mid-page on Home.
 - Logos of the works and clients are used wherever we have clean files (white, single colour).
 - Black/white theme switch stays.

@@ -142,7 +142,13 @@
     document.title = "Srihari Ravisundar (Yaali) · UI/UX & Experience Designer";
     scrollTo(0, homeY);
   }
-  function route() { const id = location.hash.slice(1); if (id && document.getElementById(id) && document.getElementById(id).classList.contains("case")) openCase(id); else { closeCase(); const t = id && document.getElementById(id); if (t) t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); } }
+  function route() {
+    const id = location.hash.slice(1), t = id && document.getElementById(id);
+    if (t && t.classList.contains("case")) return openCase(id);
+    const host = t && t.closest(".case");  /* a section inside a page, e.g. #pg-posters: open the page, then go to it */
+    if (host) { if (current !== host) openCase(host.id); setTimeout(() => t.scrollIntoView({ behavior: "auto" }), current === host ? 0 : 420); return; }
+    closeCase(); if (t) t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  }
   addEventListener("hashchange", route); route();
   $(".c-close").addEventListener("click", back);
   addEventListener("keydown", (e) => {

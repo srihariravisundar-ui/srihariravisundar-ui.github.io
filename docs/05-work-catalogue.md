@@ -36,15 +36,16 @@ Priority order for finishing pages: PayDay → Osai Kekkudho → Show Caller →
 - **Plan**: already the strongest case page (the page itself is a cue list you step through with Space). Add: a photo or video of it in use at a show, one before/after of the layout, what the crew said, and what changed after the Ireland show.
 - **Need**: real photos or screen recordings from a show, crew feedback, version history.
 
-## 4. Handdy — Product (a separate company, NOT 4iApps)
-- **Facts**: Handdy is a completely different company from 4iApps (confirmed 3 Dec 2026). UI redesign of its time and productivity tracking web app. The finalised Figma file has a page per module: Insights (Me · Team), Time & Attendance (Timesheets, Attendance, Who is working today, Project tracker, Task tracker), Monitoring (Applications, Websites, Keystroke & mouse, File transfer, Screenshots, Geolocation, USB device log), Productivity metrics (Applications, Websites, Categories), Manage (Teams, Clients, Projects, Tasks, Shift, Schedule), Productivity classification (Applications & websites, Categories, Default classification), Leave management, Global settings. Me/Team switch on every module. Screens dated Apr–May 2024. Did the redesign ship *(confirm)*.
+## 4. Handdy — Product (a separate company, NOT 4iApps). Live with my redesign (confirmed 14 Dec 2026)
+- **Facts**: Handdy is a completely different company from 4iApps (confirmed 3 Dec 2026). UI redesign of its time and productivity tracking web app. The finalised Figma file has a page per module: Insights (Me · Team), Time & Attendance (Timesheets, Attendance, Who is working today, Project tracker, Task tracker), Monitoring (Applications, Websites, Keystroke & mouse, File transfer, Screenshots, Geolocation, USB device log), Productivity metrics (Applications, Websites, Categories), Manage (Teams, Clients, Projects, Tasks, Shift, Schedule), Productivity classification (Applications & websites, Categories, Default classification), Leave management, Global settings. Me/Team switch on every module. Screens dated Apr–May 2024. The redesign is live, with minor updates since (confirmed 14 Dec 2026). Why it was redesigned, in my words: the old app was a plethora of different pages with bad organisation; the redesign is about the outlook, making it easy to navigate to what people want and focusing on the essentials, with bigger, bolder formats and customised timeline sheets and blocks. Figma "Rough" page: about 10 iterations of the Timesheets week view (first colour-filled blocks with project/client/task in each; later thin coloured edges, Week Off, daily work/break totals).
 - **On the site (v26, 4 Dec 2026)**: case study with real screens: Insights, timesheets (detailed day and week), who is working today, productivity classification, and the module structure. Exported through the Figma connector (file key A3W9sO8b5pWhXZGe6H4jE5). **Names in every table are blurred**: they may be real people. Client names (IGS Automation, Integra Global…) are kept off the site; the Project tracker screen isn't used for that reason.
 - **Still useful**: the old Handdy UI for a before/after; who the users are; any outcome.
 
-## 5. Breakthroughs app (Antano & Harini) — Case study *(confirm if shipped → then Product)*
+## 5. Breakthroughs app (Antano & Harini) — Product. v3 is live (confirmed 14 Dec 2026)
 - **Facts**: Antano & Harini's app for programme participants. "Breakthroughs App - UI Redesign (Ver 3.0)" is my own Figma draft (file key o6YAnTcx9woq95qyPnwuzJ). What the screens show: a mode tag (Preparation, Priority, Event); Event Mode home with the live programme's snippets, newest video, current stage and queue position above the tab bar (Home · Explore · Solar Voice · EI Flix · Journal); "Plan Your Journey Ahead" RSVP cards (per city and date, "Not attending any", "Your response has been noted · Revert choice", dates marked tentative); programme stages (Evolution Mapping → Diagnostics & Implementation → uP! Live) with one next step and Stage Chat, Help, Support; walk-in clinic (consent form first, appointment, date, morning/evening slot, exit warning that restarts the pre-process); queue position; Stage Chat with specialist and queue admin; push notification "Ready For Consultation". Dated content in the screens is 2023. Other related files: NEW EVENT MODE UI BREAKTHROUGHS APP, BREAKTHROUGHS APP (older), USER EXPERIENCE SCENARIOS, Scenario 2 CTD BT journey maps.
 - **On the site (v26)**: case study page with 8 phone screens. **Participants' photos and a participant's name are blurred** (event snippets, a breakthrough post). The founder's own course thumbnail is shown. A coach's first name appears on the booking screen.
-- **Need**: shipped or not, my exact role (whole v3 or part), dates; the journey maps and earlier versions would make it a real UX story (problem → v3).
+- **Core idea (from the Figma file)**: the app is named after its main post, a "breakthrough": Old pattern → New behaviour, with Achievement posts and community event photos in the same feed. Modes follow the programme: Preparation, Event, Walk-In Clinic (a chip under the name). Old home (light feed, "Home Screen - 1", node 3:204) vs v3 (node 152:6128) is the before/after to add.
+- **Need**: the journey maps and earlier versions for a fuller "why".
 
 ## 6. B!G Education (Antano & Harini) — *(confirm what it is)*
 - `BG Education Ver 1.0.fig`. Likely the B!G (Become Installation Genius) programme's education platform or site. Decide after seeing exports: its own page, or part of Antano & Harini or Breakthroughs.
@@ -87,16 +88,16 @@ Priority order for finishing pages: PayDay → Osai Kekkudho → Show Caller →
 - **Plan**: keep as a project for funnels and events. Move the app into its own Breakthroughs page. Add the A&H logo (it's in the Breakthroughs Figma file).
 - **Need**: event collateral images, any conversion results.
 
-## 12. Identities — Project
+## 12. Identities — now in Playground (Identity & print)
 - TTN Music (2026), Skratlabs (2026), Bangalore Maharanis (2025), Wandermile Monsoon in Malabar (2026), Poti key art and end credits (Maalavika Sundar, 2024), Chinnanjiru Kiliye scorebook (Kalyani Nair, 2025), 8 Ounces, Blink Fitness, Van to Nirvana, Design Quotient, Supernuts. Possible: Kaizen Strength logo system *(confirm it's mine)*.
 - **Value**: Craft H · UX L · Games L-M (iconography, logos for game studios).
 - **Plan**: one gallery; each mark with a single line on where it came from.
 
-## 13. Covers & posters — Project
+## 13. Covers & posters — now in Playground (Posters; Covers & key art)
 - Journey with Janani release kit, Dharma, Mayamma, Gajananam, Frozen Banana, Bhor Bhaye; poster series (Fluid 0.01–0.03, Hanging On / Severed Ties, Vandu / Vettukili, Wim Hof, Invasion, Mark Lettieri). Possible: Oorka docket (2024).
 - **Value**: Craft H · others L.
 
-## 14. Photography — Project
+## 14. Photography — now in Playground
 - Project Kulam band shoot (May 2022), DMT with DPT workshop, Bayleaf food, Sruthi Kannath fashion, Asoka T.
 - **Value**: Craft M · others L. Keep short.
 

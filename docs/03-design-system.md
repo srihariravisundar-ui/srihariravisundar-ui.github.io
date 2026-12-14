@@ -40,9 +40,10 @@ Availability dot: green. Card label "Product" / "Case study": white fill, black 
 - **Fact strip / ledger** (`intro()` in `cases.py`): role, company/client, when, platforms, scope, built on, live link.
 - **Notes** (`notes()`): numbered decisions or details. Use numbers only when it's a real sequence or list.
 - **Media**: `mosaic` (row-packed gallery), `strip`, `band` (full-bleed image), `split` (image + text), `scroller` (a tall page you scroll inside a frame), `flow` (numbered screen sequence, scrolls sideways), lightbox on click.
-- **Live rebuilds**: OutReach app, Osai Kekkudho turntable, card and mint flow, Show Caller cue list (press Space), PK Final instrument. These are the site's signature. Prefer an interactive rebuild over a flat image when the work was interactive.
+- **Live rebuilds**: OutReach app, Osai Kekkudho turntable, card and mint flow, Show Caller cue list (press Space), PK Final instrument, PayDay pay run (stepper that shipped vs the accordion it beat, `product.js`), Breakthroughs post format. These are the site's signature. Prefer an interactive rebuild over a flat image when the work was interactive.
 - **Timeline** (Home): roles as bars on a 2016→now axis, work placed on the years it ran, each linking to its page. On phones it becomes a list.
-- **Playground**: three sections (Mobile UI, Web, Live visuals) of real screens, plus the playable ISF shader gallery with a full-screen stage and generated controls.
+- **Playground**: Play (the playable ISF shader gallery with a full-screen stage, then visuals from the shows), then the art: Illustration, Posters, Covers & key art, Identity & print, Photography. Art is grouped into series or clients, each with a one-line note.
+- **Art gallery** (`.aw`): justified rows built from each image's real proportions, so **nothing is ever cropped**. A series that fits one row fills the width. Every piece has a title and a mono meta line (who for · year · what). On phones it becomes two columns at natural heights. Tap opens a lightbox (`art.js`) with the caption, arrows, keys and swipe through the section.
 - **Footer** on every screen: "Let's make something together", email as text with a Copy button.
 
 ## Motion

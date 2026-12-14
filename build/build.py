@@ -85,48 +85,34 @@ C.append(shell("show-caller", "Show Caller", "Cue software", "2026", "#ff3d00", 
 C.append(shell("osai-kekkudho", "Osai Kekkudho", "Album · edition · platform", "2025–26", "#8fae1b", "ok/album-art.webp", "A vinyl edition where every copy carries its owner's listening licence.", osai2("osai-kekkudho")))
 C.append(shell("payday", "PayDay", "Product · SaaS", "2024–25", "#2f6bff", "pd/cover.webp", "White-label payroll for companies that already have an HR system.", payday("payday")))
 C.append(shell("outreach", "OutReach", "UX study · app concept", "Study", "#d9e59a", "or/cover.webp", "An emergency-response app that connects people in a disaster with people who can help.", outreach2("outreach")))
-C.append(shell("handdy", "Handdy", "Product · SaaS", "2024", "#ff8a00", "hd/cover.webp", "A redesign of time and productivity tracking software, for people and the teams they work in.", handdy("handdy")))
-C.append(shell("breakthroughs", "Breakthroughs", "Mobile app · UI redesign", "2022–24", "#e0408f", "bt/cover.webp", "Antano &amp; Harini's coaching app, redesigned around each participant's next step.", breakthroughs("breakthroughs")))
+C.append(shell("handdy", "Handdy", "Product · SaaS", "2024", "#ff8a00", "hd/cover.webp", "Time tracking and monitoring software, reorganised from a sprawl of pages into eight clear modules.", handdy("handdy")))
+C.append(shell("breakthroughs", "Breakthroughs", "Mobile app", "2022–24", "#e0408f", "bt/cover.webp", "Antano &amp; Harini's programme app: a feed of breakthroughs, and a guide that changes with the programme.", breakthroughs("breakthroughs")))
 C.append(shell("antano-harini", "Antano &amp; Harini", "Web · app · live events", "2022–", "#ff5fa2", "ah/ctd-march-23.webp", "Funnel websites, an app prototype and live-event collateral across several coaching programmes.", antano_harini("antano-harini")))
 C.append(shell("beacon", "Beacon Inc", "Website · UX", "2025", "#2fbf8a", "bc/cover.webp", "A company-formation website, from site map to the form people fill in after they pay.", beacon("beacon")))
 C.append(shell("architecture", "Architecture", "Buildings · interiors", "Before UX", "#c9a46a", "arch/wcc-aerial.webp", "Masterplans, a school extension, a reading café and home interiors, from my years as an architect.", architecture("architecture")))
-C.append(shell("identities", "Identities", "Identity · print", "2024–26", "#e0a100", "id/ttn.webp", "Marks and print for musicians, sport and travel.",
-    [sec("identities", "brief", "Brief", intro("Each mark starts from something the client already has, <em>a sound, a place or a team,</em> and draws it.", [("Role", "Design · illustration"), ("When", "2024 – 2026"), ("Clients", "Skratlabs · TTN Music · Bangalore Maharanis · Wandermile · Indian Choral Ensemble · Maalavika Sundar · 8 Ounces · Blink Fitness · Supernuts")])),
-     sec("identities", "work", "Work", mosaic([("id/ttn.webp", "TTN Music · 2026", "w"), ("id/skratlabs.webp", "Skratlabs · 2026", "t fit"), ("id/maharanis.webp", "Bangalore Maharanis · 2025", "fit"), ("id/wandermile.webp", "Monsoon in Malabar · Wandermile · 2026", "t"), ("id/poti-poster.webp", "Poti · key art · 2024", ""), ("id/chinnanjiru.webp", "Chinnanjiru Kiliye · scorebook · 2025", ""), ("id/poti-credits.webp", "Poti · end credits", "f"), ("id/8-ounces.webp", "8 Ounces", ""), ("id/blink.webp", "Blink Fitness · Manipal", "fit"), ("id/van-to-nirvana.webp", "Van to Nirvana", ""), ("id/design-quotient.webp", "Design Quotient", ""), ("id/supernuts.webp", "Supernuts · packaging", "")]))]))
-C.append(shell("covers", "Covers &amp; posters", "Album art · posters", "2020–", "#ff7a3d", "cov/mayamma.webp", "Album covers, release kits and poster series for musicians and events.", covers("covers")))
-C.append(shell("photography", "Photography", "Bands · food · products", "2022–", "#f2c14e", "ph/kulam-sdim7822.webp", "Band shoots, workshops, food and fashion.", photography("photography")))
-art = [("portal-2", "Portal II", "t"), ("forest", "Forest", "w"), ("frog-cafe", "Frog café", "w"), ("living-cities-2", "Living Cities", ""), ("beast-2", "Beast", ""), ("jellyfish", "Jellyfish", "t"),
-       ("night-hills", "Night hills", "w"), ("portal-1", "Portal I", ""), ("eye", "Eye", "w"), ("living-cities-1", "Living Cities", ""), ("card", "Card back", "t"), ("beast-1", "Beast, teal", ""),
-       ("hut", "Hut", "w"), ("maze", "Maze", "h"), ("sweep", "Sweep", "h"), ("pattern", "Pattern", "t"), ("moon", "Moon", ""), ("driftwood", "Driftwood", "")]
-C.append(shell("drawings", "Drawings", "Sketchbook", "2021–26", "#2f8f5b", "art/forest.webp", "Most of the work starts as a drawing. This is the rest of the sketchbook.",
-    [sec("drawings", "book", "Sketchbook", mosaic([(f"art/{s}.webp", c, k) for s, c, k in art]))]))
-
 
 # ── v18 structure: Home → Work → case study / project. Playground and About are their own screens. ──
-PRODUCT = ["payday", "osai-kekkudho", "show-caller", "handdy"]
-STUDY = ["breakthroughs", "beacon", "outreach"]
+PRODUCT = ["payday", "osai-kekkudho", "breakthroughs", "handdy", "show-caller"]
+STUDY = ["beacon", "outreach"]
 CASE = ["payday", "osai-kekkudho", "breakthroughs", "handdy", "show-caller", "beacon", "outreach"]  # the featured group: products and case studies
-PROJ = ["pk-live", "pk-final", "antano-harini", "identities", "covers", "photography", "architecture"]
+PROJ = ["pk-live", "pk-final", "antano-harini", "architecture"]
 WORK = CASE + PROJ
 CAT = {"payday": "product", "breakthroughs": "product", "beacon": "product", "osai-kekkudho": "product live", "show-caller": "product live", "outreach": "product",
-       "pk-live": "live", "pk-final": "live", "antano-harini": "product brand", "handdy": "product", "identities": "brand", "covers": "brand",
-       "photography": "brand", "architecture": "spaces"}
+       "pk-live": "live", "pk-final": "live", "antano-harini": "product", "handdy": "product", "architecture": "spaces"}
 LOGO = {"payday": "payday", "beacon": "beacon", "osai-kekkudho": "osai", "handdy": "handdy"}
-FILTERS = [("all", "All"), ("product", "Product &amp; UX"), ("live", "Live &amp; real-time"), ("brand", "Brand &amp; visual"), ("spaces", "Spaces")]
+FILTERS = [("all", "All"), ("product", "Product &amp; UX"), ("live", "Live &amp; real-time"), ("spaces", "Spaces")]
 ROLE = {"payday": "Senior UI/UX designer, 4iApps", "beacon": "UI/UX designer, freelance", "osai-kekkudho": "Product, packaging &amp; web",
         "show-caller": "Designed &amp; built", "outreach": "UX study, end to end", "handdy": "UI/UX designer, Handdy", "breakthroughs": "UI/UX designer, Antano &amp; Harini", "antano-harini": "UX designer &amp; creative director",
-        "pk-live": "Live visuals &amp; stage design", "pk-final": "Designed &amp; coded", "identities": "Designer &amp; illustrator", "covers": "Art direction",
-        "photography": "Photographer", "architecture": "Architect &amp; visualiser"}
+        "pk-live": "Live visuals &amp; stage design", "pk-final": "Designed &amp; coded", "architecture": "Architect &amp; visualiser"}
 SHORT = {"payday": "Payroll for companies that already have HR software.", "beacon": "A company-formation website, from site map to sign-up.",
          "osai-kekkudho": "Getting music fans who've never used crypto to mint and play a vinyl's digital twin.", "show-caller": "A cue screen a camera crew reads in one glance, live.",
          "outreach": "Helping people in a disaster find the people who can help.", "pk-live": "A new stage and new visuals for every show, Bengaluru to Europe.",
-         "pk-final": "Live visuals written in code, played from an iPad.", "handdy": "Time and productivity tracking, redesigned.", "breakthroughs": "A coaching app that always shows your next step.", "antano-harini": "Funnel sites, an app and live-event collateral.",
-         "identities": "Logos and print for musicians, sport and travel.", "covers": "Album art, release kits and poster series.", "photography": "Bands, workshops, food and fashion.",
-         "architecture": "Masterplans, a school, a café, home interiors.", "drawings": "Where most of the work starts."}
+         "pk-final": "Live visuals written in code, played from an iPad.", "handdy": "A sprawling time-tracking app, reorganised around what people need.", "breakthroughs": "A programme app that changes with where you are in it.", "antano-harini": "Funnel sites, an app and live-event collateral.",
+         "architecture": "Masterplans, a school, a café, home interiors."}
 
 BY = {p["slug"]: p for p in P}
 art_by = dict(zip([p["slug"] for p in P], C))
-ORDER = WORK + ["drawings"]
+ORDER = WORK
 P[:] = [BY[s] for s in ORDER]; C[:] = [art_by[s] for s in ORDER]
 is_case = lambda s: s in CASE
 label = lambda s: "Product" if s in PRODUCT else ("Case study" if s in STUDY else "Project")
@@ -173,55 +159,44 @@ RES = '<a class="btn" href="assets/Srihari-Ravisundar-Resume.pdf" download>Downl
 # ── Work screen ──
 chips = "".join(f'<button type="button" class="chip{" on" if k == "all" else ""}" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{n}<i>{len(WORK) if k == "all" else sum(1 for s in WORK if k in CAT[s].split())}</i></button>' for k, n in FILTERS)
 work = f'''<article class="case view" id="work" data-title="Work" data-acc="#ffffff" aria-label="Work">
-<header class="pg-h wrap"><span class="k">{len(PRODUCT)} products · {len(STUDY)} case studies · {len(PROJ)} projects</span><h1>Work</h1><p class="one">Products that shipped and websites first, then live shows, identities and the rest. Products and case studies walk through the thinking; projects are quick to look through.</p></header>
+<header class="pg-h wrap"><span class="k">{len(PRODUCT)} products · {len(STUDY)} case studies · {len(PROJ)} projects</span><h1>Work</h1><p class="one">Products that shipped come first, then case studies and projects. Each product walks through the thinking. Art, posters and identities live in <a href="#playground">Playground</a>.</p></header>
 <div class="wrap filt" role="toolbar" aria-label="Filter work">{chips}<label class="only"><input type="checkbox" id="only-cases"> Products &amp; case studies only</label></div>
 <div class="wrap cards wk-grid">{"".join(card(s) for s in WORK)}</div>
 <p class="wrap empty" hidden>Nothing here with that filter.</p>
 {foot()}
 </article>'''
 
-# ── Playground ──
+# ── Playground: things to play with first, then the art, every piece shown whole ──
 import glob, json as _json, re as _re
+from art import SECTIONS, SHADERS, section as art_section, count as art_count
 SH = []
 for f in sorted(glob.glob(os.path.join(OUT, "assets/isf/*.fs"))):
     t = open(f, encoding="utf-8", errors="ignore").read(); m = _re.search(r"/\*\s*(\{.*?\})\s*\*/", t, _re.S)
     try: meta = _json.loads(m.group(1))
     except Exception: continue
     base = os.path.basename(f)
-    nice = {"lightrefractions.fs": "Light Refractions", "i23.fs": "Anemone", "untitled-shader.fs": "Starry Night", "triangle_vj_shader.fs": "Triangle VJ", "movingwave1.fs": "Moving Wave", "metry-blobs.fs": "Metry Blobs"}.get(base, base[:-3].replace("-", " ").replace("_", " ").title())
-    d = (meta.get("DESCRIPTION") or "").split(".")[0][:90]
-    SH.append((base, nice, d, len(meta.get("INPUTS", [])), ", ".join(meta.get("CATEGORIES", [])[:2])))
-FEAT = ["lightrefractions.fs", "more-waves.fs", "movingwave1.fs", "melty-boi.fs", "triangle_vj_shader.fs", "ember-drift.fs"]
+    nice, line, tag = SHADERS.get(base, (base[:-3].replace("-", " ").replace("_", " ").title(), "", ""))
+    SH.append((base, nice, line, len(meta.get("INPUTS", [])), tag))
+FEAT = ["lightrefractions.fs", "ember-drift.fs", "more-waves.fs", "movingwave1.fs", "melty-boi.fs", "triangle_vj_shader.fs"]
 SH.sort(key=lambda x: (FEAT.index(x[0]) if x[0] in FEAT else 99, x[1]))
-gal = "".join(f'<button class="sh rv" data-sh="assets/isf/{b}" data-name="{n}">{fx(b, "fx", .4, 24)}<span class="sh-c"><b>{n}</b><span>{d or c}</span><em>{k} controls</em></span></button>' for b, n, d, k, c in SH)
-MOB = [("pg/or-home.webp", "outreach", "Home"), ("pg/or-volunteer.webp", "outreach", "Volunteer and donate"), ("pg/or-news.webp", "outreach", "News article"), ("pg/or-menu.webp", "outreach", "Menu"),
-       ("ok2/site-1.webp", "osai-kekkudho", "osaikekkudho.com · enter"), ("ok2/site-3.webp", "osai-kekkudho", "Sleeve contents"), ("ok2/site-4.webp", "osai-kekkudho", "About the vinyl"),
-       ("ok2/site-6.webp", "osai-kekkudho", "Journey, with video"), ("ok2/site-7.webp", "osai-kekkudho", "Digital imprint"), ("ok2/site-2.webp", "osai-kekkudho", "Portal"),
-       ("bt/home.webp", "breakthroughs", "Home, Event Mode"), ("bt/stages.webp", "breakthroughs", "Programme stages"), ("bt/queue.webp", "breakthroughs", "Queue position"), ("bt/clinic.webp", "breakthroughs", "Walk-in clinic booking"),
-       ("rig/ipad-layout.webp", "pk-final", "iPad controller layout")]
-WEB = [("pd/payday-2.webp", "payday", "Dashboard"), ("pd/payday-3.webp", "payday", "Loans and advances"), ("pd/payday-1.webp", "payday", "Attendance"),
-       ("hd/insights.webp", "handdy", "Insights"), ("hd/timesheet-day.webp", "handdy", "Timesheets, detailed day"), ("hd/working-today.webp", "handdy", "Who is working today"),
-       ("bc/cover.webp", "beacon", "Home · hero"), ("pg/beacon-process.webp", "beacon", "Process and reviews"),
-       ("sc/standby.webp", "show-caller", "Standby"), ("sc/go.webp", "show-caller", "Go"), ("sc/vamp.webp", "show-caller", "Vamp"),
-       ("pg/ah-antano-harini-com.webp", "antano-harini", "antanoharini.com"), ("pg/ah-ctd-march-23.webp", "antano-harini", "Event funnel"),
-       ("pg/ah-fastrack-legacy.webp", "antano-harini", "Fastrack Legacy funnel"), ("pg/ah-antano-solar.webp", "antano-harini", "Solar funnel")]
+gal = "".join(f'<button class="sh rv" data-sh="assets/isf/{b}" data-name="{n}">{fx(b, "fx", .4, 24)}<span class="sh-c"><b>{n}</b><span>{d}</span><em>{k} controls{" · " + tg if tg else ""}</em></span></button>' for b, n, d, k, tg in SH)
 LIVE = [("rig/demo-1.webp", "pk-final", "Glyph look"), ("rig/demo-2.webp", "pk-final", "Palette change"), ("rig/demo-3.webp", "pk-final", "Burst"), ("rig/demo-4.webp", "pk-final", "Trails"),
         ("pk/sg-art-1.webp", "pk-live", "Singapore · panel art"), ("pk/sg-art-3.webp", "pk-live", "Singapore · panel art"), ("pk/eu-panelart.webp", "pk-live", "Europe tour · panels"),
-        ("pk/kul-titles.webp", "pk-live", "Kuala Lumpur · titles"), ("pk/cbe-lit.webp", "pk-live", "Coimbatore · lit stage"), ("pk/blr-stage-blue.webp", "pk-live", "Bengaluru · stage")]
+("pk/cbe-lit.webp", "pk-live", "Coimbatore · lit stage"), ("pk/blr-stage-blue.webp", "pk-live", "Bengaluru · stage")]
 def tile(src, s, cap, cls):
     return (f'<a class="pt {cls} rv" href="#{s}"><span class="pi"><img src="assets/img/{src}" alt="{BY[s]["title"]}: {cap}" loading="lazy"></span>'
             f'<span class="pc"><b>{BY[s]["title"]}</b><span>{cap}</span></span></a>')
-PGS = [("pg-mobile", "Mobile UI", "Apps and sites on a phone, and one iPad controller.", "".join(tile(a, b, c, "m") for a, b, c in MOB), "mob"),
-       ("pg-web", "Web", "Products, websites and a desktop tool, in the browser.", "".join(tile(a, b, c, "w") for a, b, c in WEB), "web"),
-       ("pg-live", "Live visuals", "Shaders you can play below, then the visuals and stages from the shows.", f'<div class="sh-grid">{gal}</div><div class="pg-sub k">From the shows</div><div class="pg-g live">' + "".join(tile(a, b, c, "w") for a, b, c in LIVE) + "</div>", "live")]
-pgnav = "".join(f'<a href="#playground" data-to="#{i}">{n}<i>{len(MOB) if i == "pg-mobile" else len(WEB) if i == "pg-web" else len(SH) + len(LIVE)}</i></a>' for i, n, _, _, _ in PGS)
-pgsec = "".join(f'<section class="pg-sec" id="{i}"><div class="wrap sec-h rv"><h2>{n}</h2><span class="k">{d}</span></div><div class="wrap">' + (h if k == "live" else f'<div class="pg-g {k}">{h}</div>') + '</div></section>' for i, n, d, h, k in PGS)
+play_sec = (f'<section class="pg-sec" id="pg-play"><div class="wrap sec-h rv"><h2>Play</h2><span class="k">Shaders from my live sets. Tap one to play it full screen, with its controls.</span></div>'
+            f'<div class="wrap"><div class="sh-grid">{gal}</div>'
+            f'<div class="pg-sub sec-h rv"><h3>From the shows</h3><span class="k">Visuals and stages from Pradeep Kumar Live. Tap one to open the project.</span></div>'
+            f'<div class="pg-g live">' + "".join(tile(a, b, c, "w") for a, b, c in LIVE) + "</div></div></section>")
+ART = [art_section(*x) for x in SECTIONS]
+pgnav = (f'<a href="#playground" data-to="#pg-play">Play<i>{len(SH)}</i></a>'
+         + "".join(f'<a href="#playground" data-to="#{sid}">{t}<i>{n}</i></a>' for (sid, t, _, _), (_, n) in zip(SECTIONS, ART)))
 play = f'''<article class="case view" id="playground" data-title="Playground" data-acc="#ffffff" aria-label="Playground">
-<header class="v-head">{fx("melty-boi.fs", "fx", .5, 40)}<div class="wrap"><span class="k">{len(MOB) + len(WEB) + len(LIVE)} screens · {len(SH)} shaders</span><h1>Playground</h1><p class="one">Screens from my work, sorted by where they live: on a phone, in a browser, or on a stage. Tap any of them to open the full project.</p></div></header>
+<header class="v-head">{fx("melty-boi.fs", "fx", .5, 40)}<div class="wrap"><span class="k">{len(SH)} shaders · {art_count()} pieces</span><h1>Playground</h1><p class="one">Shaders you can play, then the art: illustration, posters, covers, identities and photography. Every piece is shown whole. Tap one to see it large.</p></div></header>
 <nav class="pg-nav c-nav" aria-label="Playground sections"><div class="wrap">{pgnav}</div><div class="prog"></div></nav>
-{pgsec}
-<div class="wrap sec-h"><h2>Also here</h2></div>
-<div class="wrap cards two pg-more"><a class="card rv" href="#drawings" style="--acc:#2f8f5b"><div class="cv"><img src="assets/img/art/living-cities-1.webp" alt="" loading="lazy"></div><span class="no">Sketchbook</span><span class="k">Illustration · 2021–26</span><b>Drawings &amp; Living Cities</b><span class="ln">Where most of the work starts.</span></a></div>
+{play_sec}{"".join(h for h, _ in ART)}
 {foot()}
 </article>'''
 
@@ -253,14 +228,18 @@ ROLES = [  # (row, start, end, title, where, works)
     (0, 2016.6, 2021.3, "B.Arch", "MSAP, Manipal University", ["architecture"]),
     (1, 2021.2, 2022.55, "Junior architect", "Forum Architects", ["architecture"]),
     (1, 2024.25, 2024.45, "UI/UX designer", "Handdy", ["handdy"]),
-    (2, 2020.25, 2022.55, "3D visualiser &amp; designer", "Self-employed", ["covers", "photography"]),
+    (2, 2020.25, 2022.55, "3D visualiser &amp; designer", "Self-employed", ["@covers", "@photo"]),
     (2, 2022.55, 2024.35, "UI/UX designer &amp; assoc. creative director", "Antano &amp; Harini", ["breakthroughs", "antano-harini"]),
     (2, 2024.35, 2025.35, "Senior UI/UX designer", "4iApps", ["payday"]),
-    (2, 2025.35, NOW, "UI/UX &amp; experience designer", "Freelance", ["osai-kekkudho", "show-caller", "pk-live", "pk-final", "identities"]),
+    (2, 2025.35, NOW, "UI/UX &amp; experience designer", "Freelance", ["osai-kekkudho", "show-caller", "pk-live", "pk-final", "@identity"]),
 ]
 X = lambda y: (y - T0) / (T1 - T0) * 100
 yrs = "".join(f'<span style="left:{X(y):.3f}%">{y}</span>' for y in range(2016, 2027))
-def wl(ws): return "".join(f'<a href="#{x}"{" class=pr" if x in PRODUCT or x in STUDY else ""} style="--acc:{BY[x]["acc"]}">{BY[x]["title"]}</a>' for x in ws)
+ARTL = {"@covers": ("Covers", "pg-covers"), "@photo": ("Photography", "pg-photo"), "@identity": ("Identities", "pg-identity"), "@posters": ("Posters", "pg-posters")}
+def wa(x, cls=True):
+    if x in ARTL: return f'<a href="#{ARTL[x][1]}" style="--acc:#9a9a96">{ARTL[x][0]}</a>'
+    return f'<a href="#{x}"{" class=pr" if cls and (x in PRODUCT or x in STUDY) else ""} style="--acc:{BY[x]["acc"]}">{BY[x]["title"]}</a>'
+def wl(ws): return "".join(wa(x) for x in ws)
 def tl_row(r):
     items, cols, cells, t = sorted([x for x in ROLES if x[0] == r], key=lambda x: x[1]), [], [], T0
     for _, a, e, ti, wh, ws in items:
@@ -270,7 +249,7 @@ def tl_row(r):
     if t < T1 - 1e-6: cols.append(T1 - t); cells.append("<span></span>")
     return f'<div class="tl-row" style="grid-template-columns:{" ".join(f"minmax(0,{c:.3f}fr)" for c in cols)}">{"".join(cells)}</div>'
 def span(a, e): return f'{int(a)}–{"now" if e >= NOW else int(e)}' if int(a) != int(e) else f"{int(a)}"
-tl_list = "".join(f'<li><span class="y">{span(a, e)}</span><div><b>{t}</b><span class="tl-wh">{w}</span><span class="ws">' + "".join(f'<a href="#{x}">{BY[x]["title"]}</a>' for x in ws) + '</span></div></li>' for r, a, e, t, w, ws in sorted(ROLES, key=lambda x: -x[1]))
+tl_list = "".join(f'<li><span class="y">{span(a, e)}</span><div><b>{t}</b><span class="tl-wh">{w}</span><span class="ws">' + "".join(wa(x, False) for x in ws) + '</span></div></li>' for r, a, e, t, w, ws in sorted(ROLES, key=lambda x: -x[1]))
 timeline = f"""<section id="timeline"><div class="wrap sec-h rv"><h2>Timeline</h2><span class="k">2016 – now · tap a project</span></div>
 <div class="wrap"><div class="tl rv" aria-label="Career timeline">
   <div class="tl-axis">{yrs}</div>
@@ -291,12 +270,17 @@ ICON = {  # line icons, drawn on a 32 grid
     "brand": '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><path class="f" d="M15 28.5 22.5 13 30 28.5z"/></svg>'}
 DO = [("product", "Product UI/UX", "Research, flows, wireframes, interfaces and design systems for web apps and mobile.", ["payday", "breakthroughs", "handdy"]),
       ("live", "Live &amp; real-time", "Stages, live visuals and the software a crew runs a show on.", ["show-caller", "pk-live", "pk-final"]),
-      ("brand", "Brand &amp; visual", "Identities, covers, posters and photography.", ["identities", "covers", "photography"])]
+      ("brand", "Art &amp; identity", "Illustration, posters, album covers, logos and photography.", [])]
 ncat = lambda k: sum(1 for s in WORK if k in CAT[s].split())
-do = "".join(f'<a class="do rv" href="#work" data-filter="{k}"><span class="ic">{ICON[k]}</span><span class="k">{i+1:02d}</span><b>{n}</b><span class="d">{d}</span>'
-             f'<em>{" · ".join(BY[s]["title"] for s in ss)}</em><span class="go"><span>See {ncat(k)} projects</span><i>→</i></span></a>' for i, (k, n, d, ss) in enumerate(DO))
+def door(i, k, n, d, ss):
+    if not ss:  # art lives in Playground
+        return (f'<a class="do rv" href="#pg-illustration"><span class="ic">{ICON[k]}</span><span class="k">{i+1:02d}</span><b>{n}</b><span class="d">{d}</span>'
+                f'<em>Illustration · Posters · Covers · Identities</em><span class="go"><span>See {art_count()} pieces</span><i>→</i></span></a>')
+    return (f'<a class="do rv" href="#work" data-filter="{k}"><span class="ic">{ICON[k]}</span><span class="k">{i+1:02d}</span><b>{n}</b><span class="d">{d}</span>'
+            f'<em>{" · ".join(BY[s]["title"] for s in ss)}</em><span class="go"><span>See {ncat(k)} projects</span><i>→</i></span></a>')
+do = "".join(door(i, *x) for i, x in enumerate(DO))
 FEATURED = ["payday", "osai-kekkudho", "breakthroughs", "handdy"]
-MORE = ["show-caller", "pk-live", "pk-final", "outreach", "antano-harini", "identities", "covers", "photography", "architecture"]
+MORE = ["show-caller", "beacon", "pk-live", "pk-final", "outreach", "antano-harini", "architecture"]
 car = "".join(card(s, sm=True) for s in MORE) + "".join(card(s, sm=True, hide=True) for s in MORE)
 home = f'''<div class="home">
 <section class="hero" id="top" data-spy>
@@ -343,6 +327,8 @@ body = f'''<a class="mark" href="#top">YAALI</a><span class="avail"><i></i>Takin
 <script src="assets/js/app.js"></script>
 <script src="assets/js/home.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/product.js"></script>
 '''
 
 HEAD = '''<title>Srihari Ravisundar (Yaali) · UI/UX &amp; Experience Designer</title>
