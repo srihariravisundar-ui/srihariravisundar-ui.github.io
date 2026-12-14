@@ -6,6 +6,7 @@ Portfolio website of Srihari Ravisundar (Yaali), UI/UX & Experience Designer. Re
 ```
 cd build && python3 build.py ../site      # prints "built N"
 ```
+- Live at https://srihariravisundar.com (GitHub Pages custom domain; DNS at Hostinger). The old srihariravisundar-ui.github.io address redirects there.
 - Generated: `site/index.html` (full page) and `site/page.html` (body only). Never hand-edit them; edit `build/*.py` and `site/assets/**` instead.
 - Content lives in `build/cs.py` (the seven product and case-study pages, one shared UX case-study template), `build/cases.py` (helpers + the project pages) and `build/art.py` (Playground art and shader names). Site structure, labels, Home, Work, Playground, About, timeline and `<head>` are in `build/build.py`.
 - CSS: `app.css` → `case.css` → `live.css` → `home.css` → `site.css` → `cs.css` (load order matters; case-study styles live in `cs.css`, other overrides in `site.css`).

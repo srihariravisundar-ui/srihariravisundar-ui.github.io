@@ -1,5 +1,8 @@
 # Roadmap and open questions
 
+## Status (14 Dec 2026, v30)
+Domain: srihariravisundar.com (Hostinger DNS: four A records to GitHub Pages, www CNAME to srihariravisundar-ui.github.io; custom domain set in the repo's Pages settings). Product pages rebuilt around the journey: Overview → Problem → Journey (every stage: what the person does, needs, and what the design does) → Key moments (what they need, what the design does, why it works, on a composed shot) → Outcome (what changed, for whom) → Process. PayDay corrected: master data is imported from the client's HRMS or created new. Phone fixes: highlights as a list, journey down the page, wide captures pan sideways, wide before/afters stack.
+
 ## Status (14 Dec 2026, v29)
 v28's pinned-element layout was rejected as hard to use for visitors. v29 makes every product page visual first: highlights up top, one feature per block with a big composed shot of the real UI on the product's colour, a headline, two lines and why it works; drag-to-compare before/afters (Handdy timesheet, Breakthroughs home, Show Caller hold).
 

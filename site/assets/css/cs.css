@@ -100,6 +100,35 @@
 .cz .oc-n b { display: block; font-weight: 500; font-size: clamp(36px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.05em; color: var(--acc); }
 .cz .oc-n span { display: block; margin-top: 10px; font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
 
+
+/* the journey: stages in order, each with what the person does, needs, and what the design does */
+.cz .jr { padding-top: 112px; }
+.cz .jr-l { margin-top: 44px; }
+.cz .jr-k { margin: 0 0 14px; color: var(--acc); }
+.cz .jr-row { list-style: none; margin: 0; padding: 0 0 10px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 0; overflow-x: auto; scroll-snap-type: x proximity; border-top: 1px solid var(--line); }
+.cz .jr-s { position: relative; padding: 22px 20px 4px 0; scroll-snap-align: start; }
+.cz .jr-s::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50% !important; background: var(--acc); }
+.cz .jr-th { display: grid; place-items: center; aspect-ratio: 16 / 10; padding: 10px; margin-bottom: 14px; overflow: hidden; }
+.cz .jr-th.none { opacity: .35; }
+.cz .jr-th img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 4px !important; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .6); }
+.cz .jr-n { display: block; font: 500 11px/1 var(--mono); letter-spacing: .12em; color: var(--mid); }
+.cz .jr-h { display: block; margin-top: 8px; font-weight: 500; font-size: 18px; line-height: 1.2; letter-spacing: -0.015em; color: var(--fg); }
+.cz .jr-d { margin: 8px 0 0; color: #d6d6d2; font-size: 14.5px; line-height: 1.5; }
+.cz .jr-x, .cz .jr-y { margin: 8px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--mid); }
+.cz .jr-y { color: #cfcfca; }
+.cz .jr-x i, .cz .jr-y i { display: block; font: 500 10px/1.4 var(--mono); font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.cz .jr-y i { color: var(--acc); }
+.cz .jr-go { display: inline-block; margin-top: 10px; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--acc); }
+.cz .jr-more { margin: 6px 0 0; font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
+.cz .cf-l { display: block; margin-bottom: 4px; font: 500 11px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mid); }
+.cz .oc-c { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 28px; }
+.cz .oc-c li { padding: 16px 0; border-top: 1px solid var(--line); }
+.cz .oc-c b { display: block; font: 500 11px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+.cz .oc-c span { display: block; margin-top: 8px; color: #d6d6d2; font-size: 16px; line-height: 1.5; }
+.cz .oc .thm { margin-top: 40px; }
+.cz .cmp-m { display: none; }
+.cz .hl-t { display: block; }
+
 @media (max-width: 900px) {
   .cz .gl, .cz .chl-b, .cz .cf-tx, .cz .pr-h, .cz .cf.sp .cf-sp { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .cz .gl { padding-top: 56px; }
@@ -111,14 +140,39 @@
   /* shots stack, so every piece stays readable */
   .cz .stg:not(.gst):not(.cmpw) { aspect-ratio: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 20px; }
   .cz .stg:not(.gst):not(.cmpw) .lyr { position: static; width: 100% !important; }
-  .cz .stg .lyr.ph { width: 74% !important; }
-  .cz .stg .lyr.nr { width: 46% !important; }
+  .cz .stg:not(.gst):not(.cmpw) .lyr.ph { width: 74% !important; }
+  .cz .stg:not(.gst):not(.cmpw) .lyr.nr { width: 46% !important; }
+  .cz .jr-th.none { display: none; }
+  .cz .jr-more { display: none; }
   .cz .gst { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; gap: 12px; }
   .cz .cmpw { padding: 16px; }
   .cz .thm { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
   .cz .thm > * { scroll-snap-align: start; }
+  /* highlights become a list: thumbnail beside the line, nothing hidden off-screen */
+  .cz .hl { display: grid; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-auto-columns: auto; overflow: visible; gap: 12px; padding: 0; }
+  .cz .hl-i { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .cz .hl-im { padding: 8px; }
+  .cz .hl-i b { margin-top: 0; font-size: 16px; }
+  /* the journey runs down the page */
+  .cz .jr-row { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; border-top: 0; border-left: 1px solid var(--line); margin-left: 4px; }
+  .cz .jr-s { padding: 0 0 26px 22px; }
+  .cz .jr-s::before { top: 4px; left: -5px; }
+  .cz .jr-th { max-width: 260px; }
+  /* very wide captures pan sideways at a readable size */
+  .cz .lyr.pan .lyr-i { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .cz .lyr.pan img { width: 760px; max-width: none; }
+  .cz .lyr.pan::after { content: "Swipe →"; display: block; margin-top: 6px; font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
+  .cz .t-lt .lyr.pan::after { color: #555; }
+  /* very wide before/after pairs stack, each panning */
+  .cz .cmpw.wide .cmp, .cz .cmpw.wide .cmp-tip { display: none; }
+  .cz .cmpw.wide .cmp-m { display: grid; gap: 16px; }
+  .cz .cmp-m figure { margin: 0; overflow-x: auto; }
+  .cz .cmp-m img { width: 760px; max-width: none; border-radius: 6px !important; }
+  .cz .cmp-m figcaption { margin-top: 6px; font: 500 10.5px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mid); }
+  .cz .cf h3 { font-size: 30px; }
+  .cz .cf-p p { font-size: 16px; }
 }
 
 /* light theme: the page is inverted, so invert the coloured stages back and leave the pictures alone inside them */
-html[data-theme="light"] .cz :is(.stg, .hl-im, .thm-i) { filter: invert(1) hue-rotate(180deg); }
-html[data-theme="light"] .cz :is(.stg, .hl-im, .thm-i) img { filter: none !important; }
+html[data-theme="light"] .cz :is(.stg, .hl-im, .thm-i, .jr-th) { filter: invert(1) hue-rotate(180deg); }
+html[data-theme="light"] .cz :is(.stg, .hl-im, .thm-i, .jr-th) img { filter: none !important; }

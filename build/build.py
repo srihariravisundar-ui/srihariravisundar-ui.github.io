@@ -340,14 +340,16 @@ HEAD = '''<title>Srihari Ravisundar (Yaali) · UI/UX &amp; Experience Designer</
 <meta name="description" content="Srihari Ravisundar (Yaali) is a UI/UX and experience designer. Case studies in product design for payroll SaaS, time tracking, a coaching app and music platforms, plus real-time tools, stages and live visuals.">
 <meta name="keywords" content="UI/UX designer, UX designer, product designer, experience designer, user experience, UX case study, design systems, real-time UI, live visuals, Srihari Ravisundar, Yaali">
 <meta name="author" content="Srihari Ravisundar">
+<link rel="canonical" href="https://srihariravisundar.com/">
+<meta property="og:url" content="https://srihariravisundar.com/">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Srihari Ravisundar (Yaali) · UI/UX &amp; Experience Designer">
 <meta property="og:description" content="Product and UX case studies, live experiences, and art that works.">
-<meta property="og:image" content="assets/img/pd/payday-2.webp">
+<meta property="og:image" content="https://srihariravisundar.com/assets/img/pd/payday-2.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Srihari Ravisundar","alternateName":"Yaali","jobTitle":"UI/UX & Experience Designer","email":"mailto:srihariravisundar@gmail.com","alumniOf":"Manipal University","sameAs":["https://www.linkedin.com/in/srihari-ravisundar-73bb29268/","https://www.instagram.com/prjkt_yaali16/"],"knowsAbout":["UI/UX design","Product design","User research","Information architecture","Design systems","Experience design","Real-time UI","Live visuals","Architecture"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Srihari Ravisundar","alternateName":"Yaali","url":"https://srihariravisundar.com/","jobTitle":"UI/UX & Experience Designer","email":"mailto:srihariravisundar@gmail.com","alumniOf":"Manipal University","sameAs":["https://www.linkedin.com/in/srihari-ravisundar-73bb29268/","https://www.instagram.com/prjkt_yaali16/"],"knowsAbout":["UI/UX design","Product design","User research","Information architecture","Design systems","Experience design","Real-time UI","Live visuals","Architecture"]}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
