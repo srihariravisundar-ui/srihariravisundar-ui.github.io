@@ -25,7 +25,7 @@ Every work page ends with "Next product/case study/project", "All work" and "Ré
 8. Footer.
 
 ## Templates
-- **Product / Case study** (`cs.py`): header → Overview (what it is, my part, what makes it different, meta) → The problem (+ how might we) → Who uses it → Design decisions (each a real element with numbered pins, why, what I did, principle) → How it got there (iterations, before/after, maps, QA) → Outcome → next.
+- **Product / Case study** (`cs.py`): header → Overview (summary, facts, three highlights) → The challenge (+ who it's for) → The design (one feature per block: headline, two lines, why it works, a big composed shot or drag-to-compare) → How it got there → Outcome → next.
 - **Project**: header → context in under 60 words + small fact strip → the work, big → credits → next. No invented process.
 
 ## Routing

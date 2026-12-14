@@ -1,5 +1,8 @@
 # Roadmap and open questions
 
+## Status (14 Dec 2026, v29)
+v28's pinned-element layout was rejected as hard to use for visitors. v29 makes every product page visual first: highlights up top, one feature per block with a big composed shot of the real UI on the product's colour, a headline, two lines and why it works; drag-to-compare before/afters (Handdy timesheet, Breakthroughs home, Show Caller hold).
+
 ## Status (14 Dec 2026, v28)
 Every product page rewritten as a UX case study (PayDay, Handdy, Breakthroughs, Osai Kekkudho, Beacon, Show Caller, OutReach): what it is and what makes it different, the problem, who uses it, five or six design decisions each shown on a real element cropped from the local .fig files or the running app with numbered pins and the principle behind it, then iterations and outcome. Removed: the PayDay pay-run demo, the Osai turntable/card/phone rebuilds, the OutReach phone rebuild, the Breakthroughs post rebuild. Osai player and mint discs restored from the video fill in the Figma file. Still open: B!G Education (not on the site until confirmed), Osai Edition 2, Beacon built or not.
 
