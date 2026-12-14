@@ -11,8 +11,12 @@
 /* Breakthroughs: pick a mode to see its home. */
 (function () {
   document.querySelectorAll("[data-modes]").forEach((m) => {
-    const bs = [...m.querySelectorAll('[role="tab"]')], ps = [...m.querySelectorAll(".md-p")];
-    const go = (i) => { bs.forEach((b, j) => b.setAttribute("aria-selected", String(j === i))); ps.forEach((p, j) => p.classList.toggle("on", j === i)); };
+    const bs = [...m.querySelectorAll('[role="tab"]')], ps = [...m.querySelectorAll('[role="tabpanel"]')];
+    const go = (i) => {
+      bs.forEach((b, j) => b.setAttribute("aria-selected", String(j === i)));
+      ps.forEach((p, j) => p.classList.toggle("on", j === i));
+      ps[i].querySelectorAll("img[loading=lazy]").forEach((im) => { im.loading = "eager"; });
+    };
     const row = m.querySelector(".md-t"), sel = m.querySelector('[aria-selected="true"]');
     if (row && sel && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, sel.offsetLeft - row.offsetLeft - 16);
     bs.forEach((b, i) => {

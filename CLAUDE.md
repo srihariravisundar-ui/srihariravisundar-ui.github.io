@@ -33,7 +33,7 @@ Run the checklist in `docs/08-workflow.md`: build OK; no sideways scroll at 390p
 - Recipes for every picture are in the session scripts (`refine/make_*.py`): sources are the `.fig` renders (figx), the live captures in `img/pd`, `img/or/renders.webp` and the Show Caller captures.
 - figx renderer fixes (Dec 2026): component-set property defaults, visibility kept when an instance is swapped, video fills drawn from a frame. Older renders had missing icons and stray "caption" text because of these.
 
-## What the case pages say (v32, from Srihari, 14 Dec 2026)
-- Lead with what the product is, why it matters and its impact: real figures in a band at the top, then key features on the real UI, then the outcome.
+## What the case pages say (from Srihari, 14 Dec 2026)
+- Lead with what the product is (informed by what's live today), then a "My part" band: what Srihari did on that project by discipline (product, UX, UI, usability, brand, build; different per project). Sales figures stay off. Each page has one click-through explorer of the real screens.
 - No version numbers, review rounds, iteration logs, design-vs-build checks or process dates on the site.
 - Every product's screens sit on one look: a rich gradient in the product's own colour, whatever the app's own theme.

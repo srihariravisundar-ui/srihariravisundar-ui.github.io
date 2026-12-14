@@ -74,9 +74,22 @@ def impact(items, note=""):
     return '<div class="w im-w rv"><div class="im">' + "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in items) + f"</div>{n}</div>"
 
 
+def role(items):
+    """What I did on this one, discipline by discipline."""
+    return '<div class="w rl-w rv"><p class="k">My part</p><div class="rl">' + "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in items) + "</div></div>"
+
+
+def explorer(items, start=0):
+    """Click through the work: (tab, kicker, title, [(label, text)], visual)."""
+    tabs = "".join(f'<button type="button" role="tab" aria-selected="{"true" if i == start else "false"}" data-md="{i}"><i>{i+1:02d}</i>{it[0]}</button>' for i, it in enumerate(items))
+    panes = "".join(f'<div class="xp-p{" on" if i == start else ""}" role="tabpanel" data-md="{i}"><div class="xp-tx"><span class="cf-n">{k}</span><h4>{ti}</h4>{paras(ps)}</div><div class="xp-v">{v}</div></div>'
+                    for i, (tb, k, ti, ps, v) in enumerate(items))
+    return f'<div class="xp rv" data-modes><div class="md-t" role="tablist">{tabs}</div><div class="xp-ps">{panes}</div></div>'
+
+
 def intro(slug, lede, facts, band=""):
     meta = '<dl class="gl-meta">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts) + "</dl>"
-    return _sec(slug, "overview", "Overview", f'{band}<div class="w gl"><p class="gl-lede rv">{lede}</p><div class="rv">{meta}</div></div>')
+    return _sec(slug, "overview", "Overview", f'<div class="w gl"><p class="gl-lede rv">{lede}</p><div class="rv">{meta}</div></div>{band}')
 
 
 def cards(items, cls=""):
@@ -141,33 +154,29 @@ def payday(slug):
         ("Menus", [], ""), ("Roles", ["Request group", "Business group"], ""),
         ("Users", ["Effective dates", "Security PIN", "More than one role"], ""),
     ], "sm")
-    patterns = [
-        row(f"{slug}-p-import", "Pattern 01 · every setup module", "Import beside Add New.",
-            [("Where", "Grades, jobs, job families, enterprises, legislations, locations: every master-data module."),
-             ("What it does", "Data that already lives in the HRMS is imported; anything missing is created here. Each module uses the same list and the same add, edit and view, so checking what arrived works the same way everywhere."),
+    patterns = explorer([
+        ("Import, then check", "Every setup module", "Import beside Add New.",
+            [("What it does", "Data that already lives in the HRMS is imported; anything missing is created here. Grades, jobs, job families, enterprises, legislations and locations all use the same list and the same add, edit and view, so checking what arrived works the same way everywhere."),
              ("Why", "Nothing is typed twice, and learning one module teaches all of them.")],
             stage([("cs-pd/nav.webp", "PayDay sidebar: Overview, Management, Service", 2, 4, 15, "nr"),
                    ("cs-pd/grades.webp", "Grades with Import, Add New, effective dates and status", 20, 8, 58, "pan"),
-                   ("cs-pd/add-grade.webp", "Add New Grade: dates, business units and status", 70, 20, 27)], t)),
-        row(f"{slug}-p-run", "Pattern 02 · the monthly run", "The run is a stepper, and the dashboard says what's due.",
-            [("Where", "The dashboard and Flows &amp; Processes."),
-             ("What it does", "A card per run, regular, final settlement or off-cycle, with gross, deductions, net pay and headcount, and the next payday pinned above the calendar. Inside, pick the legislation, then retro pay, pay run, pre-payment, approval. Pre-payment shows the split by bank transfer, cheque and cash, with Rollback beside Request Authorization."),
+                   ("cs-pd/add-grade.webp", "Add New Grade: dates, business units and status", 70, 20, 27)], "lt")),
+        ("The monthly run", "Dashboard and Flows &amp; Processes", "A run that can't go out of order.",
+            [("What it does", "A card per run, regular, final settlement or off-cycle, with gross, deductions, net pay and headcount, and the next payday pinned above the calendar. Inside, a stepper: legislation, retro pay, pay run, pre-payment, approval. Pre-payment shows the split by bank transfer, cheque and cash, with Rollback beside Request Authorization."),
              ("Why", "The order can't be skipped, and the money is seen before it moves.")],
             stage([("cs-pd/run-cards.webp", "Run cards: type, status, money and headcount", 5, 6, 56),
-                   ("cs-pd/payday-side.webp", "Recent actions and the next payday", 65, 4, 30)], t)),
-        row(f"{slug}-p-safe", "Pattern 03 · any record in use", "Data in use can't disappear.",
-            [("Where", "Every master-data record that employees depend on."),
-             ("What it does", "Deleting a grade that's in use is blocked, with the reason in plain words and Take Me There to fix it where it's used. A free record gets a second dialog that says it can't be undone."),
-             ("Why", "The mistake is prevented, not reported after payday, and there's a way forward.")],
+                   ("cs-pd/payday-side.webp", "Recent actions and the next payday", 65, 4, 30)], "lt")),
+        ("Safe deletes", "Any record in use", "Data in use can't disappear.",
+            [("What it does", "Deleting a grade that's in use is blocked, with the reason in plain words and Take Me There to fix it where it's used. A free record gets a second dialog that says it can't be undone."),
+             ("Why", "The mistake is prevented instead of discovered on payday, and there's always a way forward.")],
             stage([("cs-pd/delete-blocked.webp", "Grade cannot be deleted as it is in use, with Take Me There", 8, 6, 46),
-                   ("cs-pd/delete-confirm.webp", "Delete Grade confirmation", 50, 42, 42)], t)),
-        row(f"{slug}-p-tables", "Pattern 04 · every list", "Tables built for finding exceptions.",
-            [("Where", "Loans and advances, attendance, holds, every master-data list."),
-             ("What it does", "Status tabs carry their counts. Columns can be hidden, filters sit beside search, long values open on hover, row actions live in each row's menu, and a toast confirms each change."),
-             ("Why", "Admins come looking for what's pending or rejected; that's one tap away.")],
+                   ("cs-pd/delete-confirm.webp", "Delete Grade confirmation", 50, 42, 42)], "lt")),
+        ("Finding exceptions", "Every list", "Tables built for the exceptions.",
+            [("What it does", "Status tabs carry their counts. Columns can be hidden, filters sit beside search, long values open on hover, row actions live in each row's menu, and a toast confirms each change."),
+             ("Why", "Admins come looking for what's pending, rejected or on hold; that's one tap away.")],
             stage([("cs-pd/table-controls.webp", "Column picker, filters, hover list, row menu and a toast", 3, 5, 62, "pan"),
-                   ("cs-pd/status-tabs.webp", "Loans and advances with status tabs and counts", 44, 40, 53, "pan")], t)),
-    ]
+                   ("cs-pd/status-tabs.webp", "Loans and advances with status tabs and counts", 44, 40, 53, "pan")], "lt")),
+    ])
     why = table(["The payroll problem", "What PayDay does about it"], [
         ["Data errors from manual entry and outdated records", "Real-time validations and proactive alerts, on data that's imported, not retyped"],
         ["Compliance gaps in statutory rules such as GOSI, PF/ESI and WPS", "Statutory rules built in, and kept up to date per country"],
@@ -178,21 +187,23 @@ def payday(slug):
           '<a href="https://paydaysuite.com" target="_blank" rel="noopener">paydaysuite.com</a>; this page covers my work up to May 2025.')
     return [
         intro(slug,
-            "PayDay is white-label payroll for companies that already run an HR system. Their people data comes in from that HRMS, PayDay runs payroll on top of it every month, and it carries the client's own brand. "
-            "I was the senior designer at 4iApps, led a small design team, and named the product.",
+            "PayDay is the payroll core of what is now Payday Suite, a hire-to-retire HR platform for the UAE, the GCC and India. It sits beside the HR system a company already has: people data comes in from that HRMS, PayDay runs payroll on top of it every month, under the client's own brand. "
+            "I was the senior designer at 4iApps and led a small design team.",
             [("Role", "Senior UI/UX designer · led a small design team"), ("Company", "4iApps"), ("When", "May 2024 – May 2025"),
              ("Platform", "Web app, white-label"), ("Status", "Live for B2B clients, in a customised format")],
-            impact([("10+", "countries"), ("10,000+", "payroll transactions per cycle"), ("6,000+", "pay slips a month"), ("Live", "for B2B clients, white-label")],
-                   "Figures as published in the PayDay brochure")),
-        _sec(slug, "why", "Why it matters",
-            f'<div class="w sx">{head("Why it matters", "Payroll is where a mistake costs someone their salary.", "Companies across the GCC and India run payroll against strict statutory rules, on people data that lives in another system. PayDay was built to close the gaps that cause wrong pay and failed compliance.")}{why}</div>'),
+            role([("Product &amp; brand", "Named it PayDay, drew the logo and designed the sales brochure."),
+                  ("UX", "Mapped every workflow, then designed the setup modules, roles and access, and the monthly pay run."),
+                  ("UI", "Screens built on Minimal UI, an MUI kit, with our own components, so one set of patterns served every module."),
+                  ("Usability", "Guardrails where a mistake costs a salary: data in use can't be deleted, the run can't go out of order, money can be rolled back.")])),
+        _sec(slug, "why", "The problem",
+            f'<div class="w sx">{head("The problem", "Payroll is where a mistake costs someone their salary.", "Companies across the GCC and India run payroll against strict statutory rules, on people data that lives in another system. PayDay was built to close the gaps that cause wrong pay and failed compliance.")}{why}</div>'),
         _sec(slug, "system", "The system",
             f'<div class="w sx">{head("The system", "Payroll runs on someone else&rsquo;s data.", "A client&rsquo;s employees, grades, jobs and locations already live in its HRMS. PayDay takes them in once, adds each country&rsquo;s rules, then runs payroll every month in a fixed order with sign-offs. If a record is wrong or a step is skipped, someone is paid the wrong amount. The design follows the data, left to right.")}{system}</div>'),
         _sec(slug, "roles", "Roles",
             f'<div class="w sx">{head("Who does what", "Four roles, and access down to each menu entry.", "Payroll touches salaries, so access is designed, not assumed. The super admin builds roles from menus, and every menu entry has its own access level.")}{roles}'
             f'<p class="k sx-k rv">How access is built</p>{access}</div>'),
         _sec(slug, "patterns", "Patterns",
-            f'<div class="w sx">{head("Four patterns", "The same moves, in every module.", "Payroll has dozens of setup modules. Instead of designing each one, we designed four patterns and used them everywhere.")}</div>' + "".join(patterns)),
+            f'<div class="w sx">{head("Four patterns", "The same moves, in every module.", "Payroll has dozens of setup modules. Instead of designing each one, we designed four patterns and used them everywhere. Pick one to see it on the real screens.")}{patterns}</div>'),
         _sec(slug, "brand", "Brand",
             f'<div class="w sx">{head("Brand", "A name, a logo and a sales story.", "I named it PayDay, drew the logo and designed the sales brochure. Because it&rsquo;s white-label, the sign-in carries the client&rsquo;s brand next to pieces of the real product.")}'
             + thumbs([(f"pd/brochure-{i}.webp", n) for i, n in enumerate(["Brochure cover", "What PayDay does", "Modules", "Back cover"], 1)], 4, "dk")
@@ -220,33 +231,36 @@ def handdy(slug):
         ("Bigger and bolder.", "Fewer things on screen, and the numbers that matter set large.", "03"),
         ("Time as a timeline.", "Timesheets as timeline sheets and blocks people can read, instead of rows of figures.", "04"),
     ], "c4 big")
-    qs = [
-        row(f"{slug}-q-week", "Employee · and, one switch later, a manager", "“How did my week go?”",
+    qs = explorer([
+        ("Employee", "Employee · and, one switch later, a manager", "“How did my week go?”",
             [("The answer", "Insights opens on four big numbers, time worked, productive hours, unproductive hours and productivity, each with its change from last week. The charts underneath explain them."),
              ("For a manager", "Every module has the same Me / Team switch at the top, so the same screen answers the question for the whole team.")],
             stage([("cs-hd/switch.webp", "Insights with the Me / Team switch", 4, 7, 46), ("cs-hd/kpi.webp", "The four headline numbers", 4, 17, 92)], t)),
-        row(f"{slug}-q-today", "Team manager · every morning", "“Who's in, and is anyone late?”",
+        ("Team manager", "Team manager · every morning", "“Who's in, and is anyone late?”",
             [("The answer", "Who is working today measures each person against their own shift: on time, early or late, then online, offline, idle or logged in."),
-             ("Why it's fair", "Teams work day, evening and noon shifts, so nobody is judged against nine o'clock. Colour carries the status and the word is always written beside it, so it reads without colour too (WCAG 1.4.1).")],
-            stage([("cs-hd/working-status.webp", "Who is working today: on time, shift, start and status (names blurred)", 5, 6, 90, "pan")], t)),
-        row(f"{slug}-q-rules", "Admin · setting up", "“What counts as work here?”",
+             ("Why it's fair", "Teams work day, evening and noon shifts, so nobody is judged against nine o'clock. Colour carries the status and the word is always written beside it (WCAG 1.4.1).")],
+            stage([("cs-hd/working-status.webp", "Who is working today (names blurred)", 5, 6, 90, "pan")], t)),
+        ("Admin", "Admin · setting up", "“What counts as work here?”",
             [("The answer", "Admins mark every app and website as productive, unproductive, neutral or unclassified, per business unit, in its own module."),
              ("The settings", "Four plain groups: general, user management, application and leave. Individual settings override global ones.")],
             stage([("cs-hd/classification.webp", "Classifying apps and websites (names blurred)", 3, 5, 62, "pan"), ("cs-hd/settings-ia.webp", "The four settings groups", 32, 40, 64)], t)),
-    ]
+    ])
     rounds = ""
     return [
         intro(slug,
-            "Handdy records how a company's working day is spent. A desktop tracker and a mobile app capture hours, attendance, apps and websites; the web app is where employees, managers and admins read it and act on it. "
-            "The old web app had grown page by page, with no order to it. I redesigned it from top to bottom.",
+            "Handdy is employee monitoring and time-tracking software. A desktop tracker records the working day, a mobile app clocks people in and out by geofence and GPS, and the web app is where employees, managers and admins read it all and act on it. "
+            "That web app had grown page by page, with no order to it. I redesigned it from top to bottom.",
             [("Role", "UI/UX designer · full redesign of the web app"), ("Company", "Handdy"), ("When", "2024"), ("Platform", "Web app"), ("Status", "Live, with small updates since")],
-            impact([("8", "modules in one sidebar"), ("28", "screens, each with a home"), ("3", "roles: employee, manager, admin"), ("Live", "running on this redesign")])),
+            role([("Information architecture", "A sprawl of pages reorganised into eight modules, pages as tabs, one filter bar."),
+                  ("UX", "Every screen built around one person's question: employee, manager or admin."),
+                  ("UI", "Bigger, bolder numbers, timesheets as timeline blocks, status as colour plus words."),
+                  ("Usability", "Lateness judged against each person's own shift, and status readable without colour.")])),
         _sec(slug, "principles", "Principles",
             f'<div class="w sx">{head("Why redesign", "A plethora of pages, and nothing stood out.", "Each person came to the app with one question and had to hunt for the answer, through dense data shown small. The redesign was about the outlook: make it easy to get to what you want, and keep only the essentials in front of you. Four rules came out of that.")}{principles}</div>'),
         _sec(slug, "map", "The map",
             f'<div class="w sx">{head("The new map", "Eight modules. Every page has a home.", "Every feature got a place in one sidebar, grouped by the job it does. This is the structure the whole redesign hangs on.")}{sm}</div>'),
         _sec(slug, "questions", "Three questions",
-            f'<div class="w sx">{head("Three people, three questions", "Each person gets the answer before the detail.", "")}</div>' + "".join(qs)),
+            f'<div class="w sx">{head("Three people, three questions", "Each person gets the answer before the detail.", "Switch between them to see the question each one brings, and the screen that answers it.")}{qs}</div>'),
         _sec(slug, "timesheet", "The timesheet",
             row(f"{slug}-ts", "Everyone · every week", "A week you read like a timeline.",
                 [("", "A thin coloured edge carries the kind of time, weekends read Week Off, and work and break hours are totalled under every day. The same blocks fold into a month, and the view opens by day, week or month."),
@@ -292,10 +306,13 @@ def breakthroughs(slug):
              + "".join(f'<li style="--y:{y}"><b>{i+1}</b><span>{tx}</span></li>' for i, (y, tx) in enumerate(notes)) + "</ol></div>")
     return [
         intro(slug,
-            "Breakthroughs is the app for people on Antano &amp; Harini's programmes: a feed where participants share what changed for them, and a guide through each programme, before, during and after the event. "
-            "My redesign is the app participants use today.",
+            "Breakthroughs is Antano &amp; Harini's community app, on the App Store for iPhone, iPad and Mac. Participants share what changed for them in a feed, follow their journey through a programme, confirm events and slots, and get playlists picked for them. "
+            "My redesign is the app they use today.",
             [("Role", "UI/UX designer · app redesign"), ("Company", "Antano &amp; Harini"), ("When", "2022–24"), ("Platform", "Mobile app"), ("Status", "Live, with small updates since")],
-            impact([("Live", "the redesign is the app in use"), ("9", "modes, one home"), ("3", "programme stages, end to end"), ("1", "next step, always at the top")])),
+            role([("Product", "One static home became a home that changes with the participant's stage: nine modes."),
+                  ("UX", "The event flows: RSVP by city and date, token and queue, the walk-in clinic."),
+                  ("UI", "The post format, old pattern and new behaviour, and the app's dark, colourful look."),
+                  ("Usability", "One next step at the top of the home, and every answer can be changed later.")])),
         _sec(slug, "post", "The post",
             row("", "The idea the app is named after", "A breakthrough is a before and after.",
                 [("", "The app is named after its main post. A breakthrough has two parts, the old pattern and the new behaviour, in the participant's own words. Achievement posts and event photos share the same feed."),
@@ -335,7 +352,10 @@ def osai(slug):
             "Osai Kekkudho is Pradeep Kumar's album on vinyl. Every copy has a card that mints its owner a digital imprint: a personal listening licence, so the record plays on their phone too. "
             "Most buyers had never touched a crypto wallet, and they'd be holding a record, not a phone. I worked on the album art, the packaging, the minting experience and the website.",
             [("Role", "Product, packaging &amp; web"), ("For", "Pradeep Kumar · Poorvaa"), ("When", "2025–26"), ("Development", "Zaytrics"), ("Status", "Live")],
-            impact([("273", "copies sold online"), ("167", "sold at listening sessions"), ("1", "key per copy, one owner"), ("0", "wallet apps to install")], "Edition 1, by 25 September 2025")),
+            role([("Experience", "One path across a vinyl, a printed card and a website."),
+                  ("UX", "The minting flow: QR code or 6-digit key, passkey sign-in, one warning, one button."),
+                  ("UI &amp; web", "The website and portal screens, the player and the record's page."),
+                  ("Print &amp; art", "Album art, packaging, and the card that is also the manual.")])),
         _sec(slug, "side-a", "Side A · the object",
             side("A", "The object in your hands.", "Before anything happens on a screen, the buyer is holding a record and a card. So the experience starts on paper.")
             + row("", "A1 · Unboxing", "The card is the manual.",
@@ -375,12 +395,23 @@ def beacon(slug):
             ("Business services", ["Registered agent", "Worry-free compliance", "EIN / Tax ID", "Business name reservation", "Annual report", "Certificate of good standing"]),
             ("Help &amp; advice", ["Plan your business · 6 guides", "Grow your business · 7 guides", "Run your business · 4 guides", "Blog"]),
             ("About", ["Company overview", "Team", "Reviews", "Partnership"]), ("Formation module", ["After purchase"])]
-    friction = table(["Step", "What stops a founder", "What the design does"], [
-        ["Name the company", "Founders rarely know which legal endings exist.", "The designator sits beside the name as a list: CORP., INC., LTD. and the rest, with entity type and state just above."],
-        ["Appoint an agent", "“Registered agent” stops people, and a help page mid-checkout loses them.", "One line on what it is, three ticks on what to know, then the choice: Beacon, or another agent."],
-        ["Address on record", "Typing an address again, and getting it wrong.", "A choice of three, two already filled in."],
-        ["Extras", "A long list of offers beside the form.", "A short list with one Add each."],
-        ["The price", "Not knowing the total until the end.", "The order summary, with a running total, beside every step."],
+    walk = explorer([
+        ("Name", "Step · name the company", "The name and its ending, together.",
+            [("What stops a founder", "A company name needs a legal ending, and founders rarely know which ones exist."),
+             ("What the design does", "The designator sits beside the name as a list: CORP., INC., LTD. and the rest, with entity type and state just above. A constraint up front instead of a rejected filing later.")],
+            stage([("cs-bc/designator.webp", "Company name with the designator list open", 12, 6, 76)], t)),
+        ("Agent", "Step · appoint an agent", "Explain it where it's asked.",
+            [("What stops a founder", "“Registered agent” stops people, and a help page mid-checkout loses them."),
+             ("What the design does", "One line on what it is, three ticks on what to know, then the choice: Beacon, or another agent.")],
+            stage([("cs-bc/agent.webp", "Appoint your state-required Registered Agent", 5, 5, 90, "pan")], t)),
+        ("Address", "Step · address on record", "Reuse what they already gave.",
+            [("What stops a founder", "Typing an address again, and getting it wrong."),
+             ("What the design does", "A choice of three, two already filled in, with the order summary beside it.")],
+            stage([("cs-bc/address-record.webp", "Address you want on record with the state", 5, 5, 90, "pan")], t)),
+        ("Extras", "Step · extras and the total", "Short choices, no surprise at the end.",
+            [("What stops a founder", "A long list of offers, and not knowing the total until the end."),
+             ("What the design does", "A short list with one Add each, and a running total beside every step.")],
+            stage([("cs-bc/addons.webp", "Additional offers and the order summary", 5, 5, 90, "pan")], t)),
     ])
     return [
         intro(slug,
@@ -388,22 +419,16 @@ def beacon(slug):
             "The hard part is legal vocabulary, asked right at the moment of paying.",
             [("Role", "UI/UX designer · freelance"), ("Client", "Beacon Inc"), ("When", "May – June 2025"), ("Scope", "Website UI · information architecture · formation module"),
              ("Delivered", "Figma file, design-decisions PDF, handoff notes")],
-            impact([("30+", "pages mapped and designed"), ("6", "steps from idea to filing"), ("3", "packages, side by side"), ("1", "legal question per step")])),
+            role([("Information architecture", "Thirty-plus pages in four menu sections; guides grouped by planning, growing and running a business."),
+                  ("UX", "The formation flow: one legal question per step, help where it's asked, the total always in view."),
+                  ("UI", "A website template made their own: palette, components and every page."),
+                  ("Handoff", "A Figma file, a design-decisions PDF and notes for development.")])),
         _sec(slug, "before", "Before / after",
             f'<div class="w sx">{head("The checkout, before and after", "Four steps on one card, or one question at a time.", "The original checkout put four steps on one card, with a long list of offers beside it. The new one asks one thing per step and keeps the order summary beside every step.")}'
             f'<div class="ba rv"><figure class="t-{t}"><div class="ba-i">{img("cs-bc/v1-checkout.webp", "Before: four steps on one card")}</div><figcaption><b>Before</b>Four steps on one card</figcaption></figure>'
             f'<figure class="t-{t}"><div class="ba-i">{img("cs-bc/address-record.webp", "After: one question per step")}</div><figcaption><b>After</b>One question per step, the total beside it</figcaption></figure></div></div>'),
-        _sec(slug, "friction", "Friction audit",
-            f'<div class="w sx">{head("Friction audit", "Where founders stall, and what the design does about it.", "Forming a company asks for things most founders have never heard of. I went step by step and asked one question: what would make someone stop here?")}{friction}</div>'
-            + row(f"{slug}-name", "Name the company", "The name and its ending, together.",
-                  [("", "A constraint up front instead of a rejected filing later.")],
-                  stage([("cs-bc/designator.webp", "Company name with the designator list open", 12, 6, 76)], t))
-            + row(f"{slug}-agent", "Appoint an agent", "Explain it where it's asked.",
-                  [("", "Help in context, in plain words, so the decision gets made right there.")],
-                  stage([("cs-bc/agent.webp", "Appoint your state-required Registered Agent", 5, 5, 90, "pan")], t))
-            + row(f"{slug}-extras", "Extras and the total", "Short choices, and no surprise at the end.",
-                  [("", "Each extra has one Add, and the summary updates beside it.")],
-                  stage([("cs-bc/addons.webp", "Additional offers and the order summary", 5, 5, 90, "pan")], t))),
+        _sec(slug, "friction", "The checkout",
+            f'<div class="w sx">{head("The checkout, step by step", "Where founders stall, and what the design does about it.", "Forming a company asks for things most founders have never heard of. At every step I asked one question: what would make someone stop here? Step through it.")}{walk}</div>'),
         _sec(slug, "site", "The site",
             f'<div class="w sx">{head("The site, mapped first", "Thirty-plus pages in four menu sections.", "Before the forms, every page got a place. Guides are grouped by where the founder is: planning, growing or running the business.")}{smap(tree)}'
             f'<p class="k sx-k rv">Packages, side by side</p><div class="rv">{stage([("cs-bc/packages.webp", "Standard, Premium and All-inclusive compared", 22, 4, 56)], t)}</div></div>'),
@@ -431,7 +456,10 @@ def show_caller(slug):
     keys = '<div class="kb rv">' + "".join(f'<div><p class="k">{g}</p><ul>' + "".join(f"<li><span>{k}</span>{a}</li>" for k, a in it) + "</ul></div>" for g, it in keymap) + "</div>"
     return [
         _sec(slug, "standby", "Standby",
-            f'<div class="w sc-st">{cue("STANDBY", "The brief")}</div>' + impact([("285", "cues"), ("38", "songs"), ("8", "players on the plot"), ("0", "network needed")], "The Ireland show, run live on it")
+            f'<div class="w sc-st">{cue("STANDBY", "The brief")}</div>' + role([("Product &amp; build", "Defined, designed and built it for our camera desk, in React and TypeScript."),
+                  ("UX", "Designed for a one-second glance while listening: now, next, who."),
+                  ("UI", "A display-size caller view, a stage plot at real scale, a hold state you can't miss."),
+                  ("Usability", "Space can't fire twice, keys stand down while typing, the show locks, and nothing is lost if the laptop closes.")])
             + 
             f'<div class="w gl"><p class="gl-lede rv">When a concert is filmed, a spotter beside the camera director calls shots from the music: a fill, a solo, a vocal entry. I designed and built Show Caller for our camera desk at Pradeep Kumar&rsquo;s shows. It runs on one laptop, with no network.</p>'
             f'<div class="rv"><dl class="gl-meta">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in [("Role", "Product design · front-end"), ("For", "Pradeep Kumar Live broadcasts"), ("When", "Sep – Oct 2026"),
@@ -465,7 +493,7 @@ def show_caller(slug):
             + f'<div class="w sx-x rv">{stage([("cs-sc/standby-head.webp", "Standby: press Space to take the first cue", 3, 5, 94), ("cs-sc/locked-bar.webp", "Show mode, editing locked", 3, 26, 94)], t)}</div>'),
         _sec(slug, "clear", "Clear",
             f'<div class="w oc">{cue("CLEAR", "After the show")}{head("Outcome", "The Ireland show ran on it.", "We built and ran the Ireland show in Show Caller. Before the show, the same tool is where the show is written: cues per song, columns you can add, rename, reorder or hide, and players placed on the plot at real scale.")}'
-            + outcome_block(changed=[("For the spotter", "One key, one glance, and no way to double-fire."), ("For the director", "The call arrives with a position on the stage, not just a name.")]) + "</div>"),
+            + outcome_block(nums=[("285", "cues"), ("38", "songs"), ("8", "players"), ("0", "network needed")], changed=[("For the spotter", "One key, one glance, and no way to double-fire."), ("For the director", "The call arrives with a position on the stage, not just a name.")]) + "</div>"),
     ]
 
 
@@ -476,17 +504,24 @@ def outreach(slug):
     tree = [("News", ["Current disaster updates", "News articles", "Bookmark / share", "Upcoming / forecast"]),
             ("Seek help", ["Report emergency", "Emergency contact", "Preventive measures", "Reach out to a source"]),
             ("Volunteer / donate", ["Relief funds", "Various NGOs", "Volunteer", "Donation links"])]
-    sides = (f'<div class="tw rv"><div class="tw-c"><p class="k">Needing help</p><ol><li>Reads current news and forecasts on the home.</li><li>Reads what to do before it hits: preventives, on the same screen.</li><li>Calls a number in one tap; S-O-S sits in the menu.</li></ol>'
-             f'<div class="tw-v">{stage([("cs-or/home.webp", "OutReach home: news, preventives, the dock", 20, 3, 60, "ph")], t, 3)}</div></div>'
-             f'<div class="tw-c"><p class="k">Giving help</p><ol><li>Opens Volunteer: live relief drives nearby, each with one button.</li><li>Sees donation campaigns and emergency numbers underneath.</li><li>Finds the drive on a map, then volunteers or donates.</li></ol>'
-             f'<div class="tw-v">{stage([("cs-or/live.webp", "Volunteer: live support, donations and numbers", 4, 3, 50, "ph"), ("cs-or/map.webp", "A relief drive on the map", 58, 14, 40, "ph")], t, 3)}</div></div></div>')
+    sides = explorer([
+        ("Needing help", "Someone in trouble", "News, what to do and who to call, on one screen.",
+            [("Their path", "Reads current news and forecasts on the home, then what to do before it hits: preventives, on the same screen. A number calls in one tap, and S-O-S sits in the menu.")],
+            stage([("cs-or/home.webp", "OutReach home: news, preventives, the dock", 36, 3, 28, "ph")], t, 3)),
+        ("Giving help", "Someone who wants to help", "A drive with a place, a time and one button.",
+            [("Their path", "Opens Volunteer: live relief drives nearby, each with one button. Donation campaigns and emergency numbers sit underneath. On the map, each drive's card has Volunteer and Donate.")],
+            stage([("cs-or/live.webp", "Volunteer: live support, donations and numbers", 18, 3, 30, "ph"), ("cs-or/map.webp", "A relief drive on the map", 54, 12, 26, "ph")], t, 3)),
+    ])
     return [
         intro(slug,
             "When a flood hits, help usually exists. Volunteers, NGOs and doctors are ready, but the people who need them can't find them. OutReach is my app concept that connects the two. "
             "It's a study, not a shipped product: research, structure, wireframes and UI.",
             [("Type", "UX study · mobile app concept"), ("My part", "Research · structure · wireframes · UI"), ("For", "Anyone aged 16–65 who needs help or wants to give it"),
              ("Started from", "The Chennai floods and the Turkey–Syria earthquake appeal")],
-            impact([("2", "sides: needing help, giving help"), ("4", "buttons hold the whole app"), ("1 tap", "to call an emergency number"), ("16–65", "the age range it's designed for")])),
+            role([("Research", "How help spreads in a disaster, and what 112 India, Shakthi and the Red Cross tools each cover."),
+                  ("UX", "One app around two people: someone who needs help and someone who wants to give it."),
+                  ("UI", "Four round buttons hold the whole app: big, close targets for a stressful moment."),
+                  ("Usability", "Emergency numbers call in one tap and work without mobile data; asking for help is one question per screen.")])),
         _sec(slug, "gap", "The gap",
             f'<div class="w sx">{head("The gap", "Help exists. Finding it is the hard part.", "In a disaster, risk information spreads slowly, and many people don&rsquo;t know what a disaster can do until it happens. Relief plans exist, and local people could add a faster channel if someone helped organise them. Apps like 112 India, Shakthi and the Red Cross tools each serve one group well. OutReach puts both sides of a disaster in one app.")}'
             + cards([("Get people through safely", "The first job of every screen.", "Goal 01"), ("Be there anytime", "Day or night, before, during and after.", "Goal 02"),
