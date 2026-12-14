@@ -27,7 +27,7 @@ Availability dot: green. Card label "Product" / "Case study": white fill, black 
 
 ## Layout
 - Max width 1240px (`.wrap`), side gutter `max(20px, safe-area)`.
-- Seamless and edge-to-edge: **no rounded corners in layout blocks** (`case.css` forces radius 0). Exceptions: phone mock-ups, the turntable, live prototypes, the pill-shaped tab bar, chips and buttons.
+- Seamless and edge-to-edge: **no rounded corners in layout blocks** (`case.css` forces radius 0). Exceptions: phone mock-ups, the PK Final instrument, the pill-shaped tab bar, chips and buttons. Case-study pins are square too.
 - No boxed frames around sections. Separate with space and 1px `--line` hairlines.
 - Grids collapse to one column on phones. Lists people compare (Work, Selected work) stay as vertical grids on phones, never sideways scrollers.
 
@@ -40,7 +40,9 @@ Availability dot: green. Card label "Product" / "Case study": white fill, black 
 - **Fact strip / ledger** (`intro()` in `cases.py`): role, company/client, when, platforms, scope, built on, live link.
 - **Notes** (`notes()`): numbered decisions or details. Use numbers only when it's a real sequence or list.
 - **Media**: `mosaic` (row-packed gallery), `strip`, `band` (full-bleed image), `split` (image + text), `scroller` (a tall page you scroll inside a frame), `flow` (numbered screen sequence, scrolls sideways), lightbox on click.
-- **Live rebuilds**: OutReach app, Osai Kekkudho turntable, card and mint flow, Show Caller cue list (press Space), PK Final instrument, PayDay pay run (stepper that shipped vs the accordion it beat, `product.js`), Breakthroughs post format. These are the site's signature. Prefer an interactive rebuild over a flat image when the work was interactive.
+- **Case-study template** (`cs.py`, `cs.css`, `cs.js`, v28): Overview (lede, "What makes it different", meta list) → The problem (two short paragraphs + a "How might we" line) → Who uses it (who · when · what they need, as hairline rows) → Design decisions → How it got there (process blocks: before/after `pair`, iteration strip `evo`, site maps) → Outcome (numbers only when real).
+- **Decision** (`decision()`): a real element on a quiet stage (`specimen()`, light or dark stage), numbered square pins on the element, and beside it: number, title, Why, What I did, the pin notes, and the Principle (named heuristics: consistency, error prevention, visibility of status, recognition over recall, WCAG…). Hovering or tapping a pin or a note lights both. `wide` puts the text across the top and the element full width below.
+- **Live demos**: PK Final instrument only. The old HTML rebuilds of product UI (Osai turntable and card, OutReach phone, PayDay pay run, Breakthroughs post) were removed in v28: show the real thing instead.
 - **Timeline** (Home): roles as bars on a 2016→now axis, work placed on the years it ran, each linking to its page. On phones it becomes a list.
 - **Playground**: Play (the playable ISF shader gallery with a full-screen stage, then visuals from the shows), then the art: Illustration, Posters, Covers & key art, Identity & print, Photography. Art is grouped into series or clients, each with a one-line note.
 - **Art gallery** (`.aw`): justified rows built from each image's real proportions, so **nothing is ever cropped**. A series that fits one row fills the width. Every piece has a title and a mono meta line (who for · year · what). On phones it becomes two columns at natural heights. Tap opens a lightbox (`art.js`) with the caption, arrows, keys and swipe through the section.

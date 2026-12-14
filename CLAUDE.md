@@ -7,8 +7,9 @@ Portfolio website of Srihari Ravisundar (Yaali), UI/UX & Experience Designer. Re
 cd build && python3 build.py ../site      # prints "built N"
 ```
 - Generated: `site/index.html` (full page) and `site/page.html` (body only). Never hand-edit them; edit `build/*.py` and `site/assets/**` instead.
-- Content lives in `build/cases.py` (helpers + most work pages), `build/live.py` (interactive rebuilds) and `build/art.py` (Playground art and shader names). Site structure, labels, Home, Work, Playground, About, timeline and `<head>` are in `build/build.py`.
-- CSS: `app.css` → `case.css` → `live.css` → `home.css` → `site.css` (load order matters; put new overrides in `site.css`).
+- Content lives in `build/cs.py` (the seven product and case-study pages, one shared UX case-study template), `build/cases.py` (helpers + the project pages) and `build/art.py` (Playground art and shader names). Site structure, labels, Home, Work, Playground, About, timeline and `<head>` are in `build/build.py`.
+- CSS: `app.css` → `case.css` → `live.css` → `home.css` → `site.css` → `cs.css` (load order matters; case-study styles live in `cs.css`, other overrides in `site.css`).
+- Case-study pictures are crops of real elements (`site/assets/img/cs-*`), rendered from the local .fig files or captured from the running app. Never show a whole screen when an element makes the point, and never rebuild a product's UI in HTML.
 
 ## Rules
 - Keep the design: black, minimal, app-like, Inter Tight + JetBrains Mono, floating tab bar, no rounded corners in layout blocks, colour only from the work.

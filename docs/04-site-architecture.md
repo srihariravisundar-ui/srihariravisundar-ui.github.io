@@ -25,7 +25,7 @@ Every work page ends with "Next product/case study/project", "All work" and "Ré
 8. Footer.
 
 ## Templates
-- **Product / Case study**: header → fact strip (role, company, when, platforms, scope, built on, live link) → problem and people → structure (flows, IA, site map) → 3 key decisions (problem → options → choice → before/after) → final UI (interactive rebuild where possible) → outcome and what I'd do next → next.
+- **Product / Case study** (`cs.py`): header → Overview (what it is, my part, what makes it different, meta) → The problem (+ how might we) → Who uses it → Design decisions (each a real element with numbered pins, why, what I did, principle) → How it got there (iterations, before/after, maps, QA) → Outcome → next.
 - **Project**: header → context in under 60 words + small fact strip → the work, big → credits → next. No invented process.
 
 ## Routing
@@ -38,15 +38,16 @@ yaali-portfolio/
 ├── README.md            setup and daily use
 ├── build/
 │   ├── build.py         page shell, work list, labels, Home, Work, Playground, About, timeline, <head>/SEO
+│   ├── cs.py            UX case-study template + PayDay, Handdy, Breakthroughs, Osai Kekkudho, Beacon, Show Caller, OutReach
 │   ├── cases.py         helpers (img, fig, strip, mosaic, ledger, notes, intro, head, sec, band, split, scroller, flow)
-│   │                    + content for PK Live, PK Final, Show Caller, PayDay, Beacon, Antano & Harini, Covers, Photography, Architecture
-│   └── live.py          interactive rebuilds: Osai Kekkudho (turntable, card, mint phone), OutReach app
+│   │                    + content for PK Live, PK Final, Antano & Harini, Architecture
+│   └── art.py           Playground art groups and shader names
 ├── site/                what gets published
 │   ├── index.html       generated: full page (GitHub Pages and the claude.ai preview)
 │   ├── page.html        generated: body only (older preview format)
 │   └── assets/
-│       ├── css/  app.css (base, hero, tabs) · case.css (work pages) · live.css (prototypes) · home.css (cards, Playground, themes) · site.css (v18+ structure, timeline, logos, Playground by medium)
-│       ├── js/   app.js (logo, tabs, routing, lightbox) · logo-grid.js · home.js (theme, shader stage, résumé download) · site.js (Work filters, copy email) · isf.js (shader player) · live.js (prototypes) · pkfinal.js (PK Final instrument)
+│       ├── css/  app.css (base, hero, tabs) · case.css (work pages) · live.css (prototypes) · home.css (cards, Playground, themes) · site.css (v18+ structure, timeline, logos, Playground by medium) · cs.css (case-study template)
+│       ├── js/   app.js (logo, tabs, routing, lightbox) · logo-grid.js · home.js (theme, shader stage, résumé download) · site.js (Work filters, copy email) · isf.js (shader player) · live.js (copy buttons, leftover prototype code) · pkfinal.js (PK Final instrument) · art.js (art lightbox) · cs.js (case-study pins)
 │       ├── img/  one folder per work (pd, bc, ok, ok2, sc, or, hd, pk, rig, ah, id, cov, ph, arch, art, pg, logo)
 │       ├── isf/  18 shader files (.fs)
 │       └── Srihari-Ravisundar-Resume.pdf
@@ -77,7 +78,7 @@ It prints `built 14` (the number of work pages). Python 3 only, no packages need
 
 ## Add a new work
 1. Put the images in `site/assets/img/<short-folder>/` as .webp.
-2. Write its content function in `cases.py` (or `live.py` if it's interactive) using the helpers.
+2. A product or case study: write it in `cs.py` with `overview`, `problem`, `people`, `decision`/`decisions`, `process`, `outcome`; crop real elements into `img/cs-<folder>/`. A project: write it in `cases.py` with the helpers.
 3. Add a `shell("slug", "Title", "Kind", "Year", "#accent", "folder/cover.webp", "One line.", content("slug"))` call in build.py.
 4. Add the slug to `PRODUCT`, `STUDY` or `PROJ`, plus `CAT`, `ROLE`, `SHORT`, and optionally `LOGO`, `WORKT` (timeline) and `MOB`/`WEB`/`LIVE`.
 5. Build, check desktop and phone, publish.

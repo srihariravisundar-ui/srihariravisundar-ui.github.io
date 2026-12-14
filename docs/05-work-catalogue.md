@@ -20,7 +20,8 @@ Priority order for finishing pages: PayDay → Osai Kekkudho → Show Caller →
 ## 2. Osai Kekkudho (Pradeep Kumar / Poorvaa) — Product
 - **Facts**: Pradeep Kumar's album on vinyl. Each copy has a card with a QR code and a 6-digit key that mints its owner a "digital imprint" (a listening licence, not resellable) on the Internet Computer, signing in with Internet Identity passkeys. osaikekkudho.com is ICP-hosted with files on Pinata/IPFS; the sale happens on Poorvaa's Shopify. The site was built by Zaytricks/Zaytrics *(confirm spelling)*. Listening sessions from 12 Jul 2025 (Chennai release, Bengaluru at Rams Musique Jul 2025, Aakar Foundation Aug 2025; the page also lists Canada, Australia, Singapore–Malaysia *(confirm)*). Album art, centre labels, campaign art, a 10-screen minting walkthrough, an offline check-in tool for sessions.
 - **Value**: UX **H** (onboarding non-crypto people into a web3 flow; physical-to-digital) · Games M (unboxing, ritual, collectible thinking) · Craft H.
-- **Plan**: keep the interactive turntable, card and mint prototype. Lead with the problem (fans who've never used a wallet), then:
+- **Page now (v28)**: UX case study with the real card (inside and outside), portal, mint screen, player and credits as pinned elements; flow, 11 card rounds, the 10-slide walkthrough and design-vs-build checks as process. The HTML turntable/card/phone rebuilds are gone.
+- **Earlier plan**: lead with the problem (fans who've never used a wallet), then:
   1. the journey from sleeve to phone,
   2. the decisions (passkeys over seed phrases; the card is the manual; one key per copy; saving the identity number),
   3. the walkthrough,
@@ -77,7 +78,7 @@ Priority order for finishing pages: PayDay → Osai Kekkudho → Show Caller →
 - **Need**: confirm the Europe tour country list (the page says Switzerland, France, Germany, Ireland, Netherlands; another note says 4 shows in 4 nations), best photos and videos per show.
 
 ## 10. OutReach — Case study (concept)
-- **Facts**: Disaster-response app concept (Chennai floods, Turkey–Syria earthquake). Research, structure, wireframes, UI. Interactive rebuild on the page.
+- **Facts**: Disaster-response app concept (Chennai floods, Turkey–Syria earthquake). Research, structure, wireframes, UI. v28: case study with element crops from the app renders board (dock, emergency numbers, live support, map); the phone rebuild is gone.
 - **Value**: UX M (shows research and process, but it's a concept, so it ranks below shipped work) · Games L · Craft M.
 - **Plan**: keep it, but shorter. Make the research and what it changed clear. Not featured on Home.
 - **Need**: year, whether it was a course or self-initiated *(confirm)*, any testing done.

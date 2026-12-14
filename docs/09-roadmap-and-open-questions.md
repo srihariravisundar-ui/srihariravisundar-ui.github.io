@@ -1,6 +1,9 @@
 # Roadmap and open questions
 
-## Status (14 Dec 2026)
+## Status (14 Dec 2026, v28)
+Every product page rewritten as a UX case study (PayDay, Handdy, Breakthroughs, Osai Kekkudho, Beacon, Show Caller, OutReach): what it is and what makes it different, the problem, who uses it, five or six design decisions each shown on a real element cropped from the local .fig files or the running app with numbered pins and the principle behind it, then iterations and outcome. Removed: the PayDay pay-run demo, the Osai turntable/card/phone rebuilds, the OutReach phone rebuild, the Breakthroughs post rebuild. Osai player and mint discs restored from the video fill in the Figma file. Still open: B!G Education (not on the site until confirmed), Osai Edition 2, Beacon built or not.
+
+## Status (14 Dec 2026, v27)
 Live on GitHub Pages (srihariravisundar-ui.github.io). Rework v27: Handdy, Breakthroughs and PayDay rewritten around the product (what it is, what was wrong, the decisions); PayDay pay-run rebuild (stepper vs accordion); Breakthroughs is now a Product; Playground rebuilt as the art and play space with uncropped, captioned series; Osai numbers and session cities fixed. Still to add: Figma before/after images for Handdy (timesheet iterations) and Breakthroughs (old home vs v3), once figma.com is allowed for downloads.
 
 ## Status (4 Dec 2026)

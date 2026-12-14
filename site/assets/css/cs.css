@@ -1,0 +1,111 @@
+/* v28 UX case studies: overview → problem → people → decisions on real elements → process → outcome.
+   Typographic and quiet: hairlines instead of boxes, the work carries the colour. */
+.cz .cs-s { scroll-margin-top: 50px; }
+.cz .cs-s .t { color: #c9c9c4; font-size: 17px; max-width: 60ch; margin-top: 14px; }
+
+/* overview */
+.cz .cs-ov { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; padding-top: 88px; padding-bottom: 16px; }
+.cz .cs-lede { margin: 18px 0 0; font-size: clamp(20px, 2.1vw, 27px); line-height: 1.38; letter-spacing: -0.02em; color: #ecece8; max-width: 34ch; }
+.cz .cs-usp { border-left: 2px solid var(--acc); padding: 2px 0 2px 18px; margin: 0 0 30px; }
+.cz .cs-usp p { margin: 10px 0 0; font-size: 18px; line-height: 1.5; color: var(--fg); }
+.cz .cs-meta { margin: 0; }
+.cz .cs-meta div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
+.cz .cs-meta dt { font: 500 11px/1.6 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
+.cz .cs-meta dd { margin: 0; color: #d6d6d2; font-size: 15px; }
+.cz .cs-meta a, .cz .cs-out a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--dim); }
+
+/* problem */
+.cz .cs-pb, .cz .cs-pp, .cz .cs-pr, .cz .cs-out { padding-top: 104px; }
+.cz .cs-pb-b { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; margin-top: 34px; align-items: start; }
+.cz .cs-pb-t p { color: #c9c9c4; font-size: 17px; max-width: 58ch; }
+.cz .cs-hmw { margin: 0; padding-top: 16px; border-top: 1px solid var(--acc); font-size: clamp(21px, 2vw, 27px); line-height: 1.32; letter-spacing: -0.02em; color: var(--fg); }
+.cz .cs-hmw .k { display: block; margin-bottom: 12px; color: var(--acc); }
+
+/* people */
+.cz .cs-ppl { list-style: none; margin: 34px 0 0; padding: 0; }
+.cz .cs-ppl li { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px; padding: 18px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.cz .cs-ppl li.hd { padding: 0 0 12px; border-top: 0; font: 500 11px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.cz .cs-ppl li.hd b, .cz .cs-ppl li.hd span { font: inherit; color: inherit; }
+.cz .cs-ppl b { font-weight: 500; font-size: 19px; letter-spacing: -0.015em; color: var(--fg); }
+.cz .cs-ppl .c { color: var(--mid); font-size: 15px; }
+.cz .cs-ppl .n { color: #d6d6d2; font-size: 16px; }
+.cz .cs-note { margin: 16px 0 0; color: var(--mid); font-size: 14px; max-width: 72ch; }
+
+/* decisions */
+.cz .cs-dh { padding-top: 112px; padding-bottom: 12px; }
+.cz .dec { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: start; padding: 64px 0; border-top: 1px solid var(--line); }
+.cz .cs-decs .dec:first-child { border-top: 0; }
+.cz .dec.flip .dec-fig { order: 2; }
+.cz .dec-fig { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; min-width: 0; }
+.cz .dec-n { font: 500 12px/1 var(--mono); letter-spacing: .14em; color: var(--acc); }
+.cz .dec h4 { margin: 12px 0 20px; font-weight: 500; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.04; letter-spacing: -0.04em; max-width: 18ch; }
+.cz .dec-why, .cz .dec-how { margin: 0 0 16px; color: #c9c9c4; font-size: 16px; line-height: 1.6; max-width: 56ch; }
+.cz .dec-why b, .cz .dec-how b, .cz .dec-pr span { display: block; margin-bottom: 6px; font: 500 11px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mid); }
+.cz .dec-pins { list-style: none; margin: 20px 0 0; padding: 0; }
+.cz .dec-pins li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; margin: 0 -10px; padding: 7px 10px; border-radius: 8px; color: #c9c9c4; font-size: 15px; line-height: 1.45; cursor: default; transition: background .2s, color .2s; }
+.cz .dec-pins li.on { background: var(--s2); color: var(--fg); }
+.cz .dec-pins i { width: 22px; height: 22px; margin-top: 0; border-radius: 50%; background: var(--acc); color: var(--pfg, #fff); font: 700 11px/22px var(--mono); font-style: normal; text-align: center; }
+.cz .dec-pr { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--fg); font-size: 15px; line-height: 1.5; }
+.cz .dec-pr span { color: var(--acc); }
+/* wide: the text runs across the top in two columns, the element gets the full width below */
+.cz .dec.wide { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.cz .dec.wide .dec-fig { order: 2; }
+.cz .dec.wide .dec-tx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; grid-template-areas: "n n" "h h" "w o" "d o" "p o"; align-items: start; }
+.cz .dec.wide .dec-n { grid-area: n; } .cz .dec.wide h4 { grid-area: h; max-width: 26ch; }
+.cz .dec.wide .dec-why { grid-area: w; } .cz .dec.wide .dec-how { grid-area: d; } .cz .dec.wide .dec-pr { grid-area: p; }
+.cz .dec.wide .dec-pins { grid-area: o; margin-top: 0; }
+
+/* a specimen: one real element on a quiet stage, with numbered pins */
+.cz .spec { flex: 0 1 var(--fw, 100%); max-width: 100%; margin: 0; min-width: 0; }
+.cz .spec .st { padding: clamp(10px, 1.6vw, 20px); background: #dcdfe4; cursor: zoom-in; }
+.cz .spec.t-dark .st { background: #0e0e0e; box-shadow: inset 0 0 0 1px #202020; }
+.cz .spec .pz { position: relative; line-height: 0; }
+.cz .spec img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 12px 32px -16px rgba(0, 0, 0, .45); }
+.cz .spec.t-dark img { box-shadow: none; }
+.cz .spec figcaption { margin-top: 10px; color: var(--mid); font-size: 13px; line-height: 1.45; }
+.cz .spec figcaption .v { margin-right: 8px; font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
+.cz .pin { position: absolute; z-index: 2; left: var(--x); top: var(--y); width: 26px; height: 26px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--acc); color: var(--pfg, #fff);
+  font: 700 12px/26px var(--mono); text-align: center; box-shadow: 0 0 0 3px rgba(0, 0, 0, .55), 0 6px 16px rgba(0, 0, 0, .35); transition: transform .3s var(--spring), box-shadow .3s; pointer-events: auto; }
+.cz .pin.on { transform: translate(-50%, -50%) scale(1.35); box-shadow: 0 0 0 3px rgba(0, 0, 0, .55), 0 0 0 9px color-mix(in srgb, var(--acc) 35%, transparent); }
+
+/* the nine modes */
+.cz .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: 100%; max-width: 1000px; }
+.cz .modes .spec { max-width: none; }
+
+/* process */
+.cz .cs-pr-b { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
+.cz .cs-pr-h { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px; }
+.cz .cs-pr-h b { font-weight: 500; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; }
+.cz .cs-pr-h p { margin: 0; color: #c9c9c4; max-width: 64ch; }
+.cz .cs-pr-b > .rv:not(.cs-pr-h), .cz .cs-pr-b > .evo, .cz .cs-pr-b > .pair, .cz .cs-pr-b > .smap { margin-top: 28px; }
+.cz .evo { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 18px; margin-top: 28px; align-items: start; }
+.cz .evo .spec, .cz .pair .spec { max-width: none; }
+.cz .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; max-width: 1100px; }
+
+/* outcome */
+.cz .cs-out { padding-bottom: 104px; }
+.cz .cs-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: 36px; border-top: 1px solid var(--line); }
+.cz .cs-nums div { padding: 22px 20px 0 0; }
+.cz .cs-nums b { display: block; font-weight: 500; font-size: clamp(36px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.05em; color: var(--acc); }
+.cz .cs-nums span { display: block; margin-top: 10px; font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
+
+@media (max-width: 900px) {
+  .cz .cs-ov, .cz .cs-pb-b, .cz .cs-pr-h { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .cz .cs-ov { padding-top: 64px; }
+  .cz .cs-pb, .cz .cs-pp, .cz .cs-pr, .cz .cs-out { padding-top: 80px; }
+  .cz .cs-ppl li.hd { display: none; }
+  .cz .cs-ppl li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .cz .dec, .cz .dec.wide { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 48px 0; }
+  .cz .dec .dec-fig, .cz .dec.flip .dec-fig, .cz .dec.wide .dec-fig { order: 2; }
+  .cz .dec.wide .dec-tx { display: block; }
+  .cz .dec.wide .dec-pins { margin-top: 20px; }
+  .cz .spec { max-width: 100%; }
+  .cz .modes, .cz .evo { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+  .cz .modes > *, .cz .evo > * { scroll-snap-align: start; }
+  .cz .pair { grid-template-columns: minmax(0, 1fr); }
+  .cz .pin { width: 22px; height: 22px; font-size: 11px; line-height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .cz .pin { transition: none; } }
+
+/* light theme: the page is inverted, so give the stage the colour that inverts back to light grey */
+html[data-theme="light"] .cz .spec.t-light .st { background: #23201b; }
