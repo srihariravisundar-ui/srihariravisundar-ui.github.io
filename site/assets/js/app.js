@@ -179,7 +179,7 @@
   lb.addEventListener("click", () => lb.classList.remove("open"));
   addEventListener("keydown", (e) => e.key === "Escape" && lb.classList.remove("open"));
   document.addEventListener("click", (e) => {
-    const f = e.target.closest(".gal figure, .strip figure, .mosaic figure, .band, .split .im, .screens figure, .flow figure, .phs figure, .lyr, .thm-i"); if (!f) return;
+    const f = e.target.closest(".gal figure, .strip figure, .mosaic figure, .band, .split .im, .screens figure, .flow figure, .phs figure, .lyr, .thm-i, .ba-i, .md-ph, .an-im"); if (!f) return;
     const im = $("img", f); if (!im) return; $("img", lb).src = im.currentSrc || im.src; $("img", lb).alt = im.alt;
     const cap = $("figcaption", f); $("p", lb).textContent = cap ? cap.textContent : "";
     lb.classList.add("open");

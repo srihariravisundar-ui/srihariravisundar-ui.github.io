@@ -8,7 +8,7 @@ cd build && python3 build.py ../site      # prints "built N"
 ```
 - Live at https://srihariravisundar.com (GitHub Pages custom domain; DNS at Hostinger). The old srihariravisundar-ui.github.io address redirects there.
 - Generated: `site/index.html` (full page) and `site/page.html` (body only). Never hand-edit them; edit `build/*.py` and `site/assets/**` instead.
-- Content lives in `build/cs.py` (the seven product and case-study pages, one shared UX case-study template), `build/cases.py` (helpers + the project pages) and `build/art.py` (Playground art and shader names). Site structure, labels, Home, Work, Playground, About, timeline and `<head>` are in `build/build.py`.
+- Content lives in `build/cs.py` (the seven product and case-study pages; since v31 each has its own shape, no shared template), `build/cases.py` (helpers + the project pages) and `build/art.py` (Playground art and shader names). Site structure, labels, Home, Work, Playground, About, timeline and `<head>` are in `build/build.py`.
 - CSS: `app.css` → `case.css` → `live.css` → `home.css` → `site.css` → `cs.css` (load order matters; case-study styles live in `cs.css`, other overrides in `site.css`).
 - Case-study pictures are crops of real elements (`site/assets/img/cs-*`), rendered from the local .fig files or captured from the running app. Never show a whole screen when an element makes the point, and never rebuild a product's UI in HTML.
 
@@ -26,3 +26,9 @@ cd build && python3 build.py ../site      # prints "built N"
 
 ## Before publishing
 Run the checklist in `docs/08-workflow.md`: build OK; no sideways scroll at 390px; logo works; filters work; light theme OK; no unconfirmed facts; no private material.
+
+## Case-study pictures (v31)
+- Every picture is whole: a whole screen, a whole region of a screen, or one element cut out with its own corners (transparent WebP). Never cut through a card, dialog or phone.
+- Pictures get no site radius. Shadows are `drop-shadow` on the wrapper, so they follow the picture's shape. Phones get device corners baked in; a phone crop that stops mid-screen fades out at the bottom.
+- Recipes for every picture are in the session scripts (`refine/make_*.py`): sources are the `.fig` renders (figx), the live captures in `img/pd`, `img/or/renders.webp` and the Show Caller captures.
+- figx renderer fixes (Dec 2026): component-set property defaults, visibility kept when an instance is swapped, video fills drawn from a frame. Older renders had missing icons and stray "caption" text because of these.

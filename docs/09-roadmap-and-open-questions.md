@@ -1,6 +1,9 @@
 # Roadmap and open questions
 
-## Status (14 Dec 2026, v30)
+## Status (14 Dec 2026, v31)
+- v31: every product page has its own structure (see docs/04). Every picture is whole, with its real corners; names in Handdy tables, the brochure phone number and early Osai card keys are blurred.
+
+## Earlier status (14 Dec 2026, v30)
 Domain: srihariravisundar.com (Hostinger DNS: four A records to GitHub Pages, www CNAME to srihariravisundar-ui.github.io; custom domain set in the repo's Pages settings). Product pages rebuilt around the journey: Overview → Problem → Journey (every stage: what the person does, needs, and what the design does) → Key moments (what they need, what the design does, why it works, on a composed shot) → Outcome (what changed, for whom) → Process. PayDay corrected: master data is imported from the client's HRMS or created new. Phone fixes: highlights as a list, journey down the page, wide captures pan sideways, wide before/afters stack.
 
 ## Status (14 Dec 2026, v29)
