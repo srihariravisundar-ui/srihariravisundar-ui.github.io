@@ -9,7 +9,7 @@ cd build && python3 build.py ../site      # prints "built N"
 - Live at https://srihariravisundar.com (GitHub Pages custom domain; DNS at Hostinger). The old srihariravisundar-ui.github.io address redirects there.
 - Generated: `site/index.html` (full page) and `site/page.html` (body only). Never hand-edit them; edit `build/*.py` and `site/assets/**` instead.
 - Content lives in `build/cs.py` (the seven product and case-study pages; since v31 each has its own shape, no shared template), `build/cases.py` (helpers + the project pages) and `build/art.py` (Playground art and shader names). Site structure, labels, Home, Work, Playground, About, timeline and `<head>` are in `build/build.py`.
-- CSS: `app.css` → `case.css` → `live.css` → `home.css` → `site.css` → `cs.css` (load order matters; case-study styles live in `cs.css`, other overrides in `site.css`).
+- CSS: `app.css` → `case.css` → `live.css` → `home.css` → `site.css` → `cs.css` → `vx.css` (load order matters; case-study styles live in `cs.css`, the v34 product showcase in `vx.css`, other overrides in `site.css`).
 - Case-study pictures are crops of real elements (`site/assets/img/cs-*`), rendered from the local .fig files or captured from the running app. Never show a whole screen when an element makes the point, and never rebuild a product's UI in HTML.
 
 ## Rules
@@ -38,3 +38,9 @@ Run the checklist in `docs/08-workflow.md`: build OK; no sideways scroll at 390p
 - Then 4–6 beats, each one design decision: a small label naming the kind of design (product thinking, UX, UI, usability, IA, brand), a big headline, one or two sentences, and the work shown big. His role is woven into the beats; no "My part" or role boxes.
 - No sales figures, version numbers, review rounds or process logs. Click-throughs only where they help (modes, people, checkout steps).
 - Every product's screens sit on one look: a rich gradient in the product's own colour.
+
+## Product pages are showcases (v34, from Srihari, 15 Dec 2026)
+- He asked to "go crazy" on the seven product pages, keeping each product's originality. The site rules above (black, two fonts, no radius) still hold for Home, Work, Playground, About and the project pages; **inside the seven product pages they are lifted**: each page wears its product's own look (colours, typeface, light or dark), set per article in `vx.css`.
+- Parts (in `build/cs.py`): `vhero` (headline + real screen), `brief` (who / what was hard / what I did), `chap`, `story` (scroll story: the real screen in a browser, phone or panel changes with each step; inline on phones), `switch` (buttons, and optional keys, that change the real screen: Handdy Me/Team, Breakthroughs modes, Beacon checkout, Show Caller simulator, OutReach app), the Osai card that opens and the spinning record, `gallery`, `vres`. Script in `cs.js`.
+- Still true: real screens only, true facts only, no sales numbers, no version numbers, no process logs, role woven in.
+- Revert point: the branch `pre-showcase` on GitHub holds the site before v34.

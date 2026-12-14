@@ -35,6 +35,7 @@
   addEventListener("keydown", (e) => {
     if (e.key !== " " || e.altKey || e.ctrlKey || e.metaKey) return;
     const c = document.querySelector("#show-caller.open"); if (!c) return;
+    if (c.querySelector(".vx-sim.inview")) return;
     if (e.target.closest && e.target.closest("input, textarea, select, button, a, [contenteditable]")) return;
     if (document.querySelector("div.lb.open")) return;
     const secs = [...c.querySelectorAll(".cs-s")]; if (!secs.length) return;
@@ -45,4 +46,46 @@
     e.preventDefault();
     secs[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   });
+})();
+
+/* v34 showcase: scroll stories, switches, the simulator's keys, the card that opens. */
+(function () {
+  const eager = (el) => el.querySelectorAll("img[loading=lazy]").forEach((im) => { im.loading = "eager"; });
+  const show = (root, k) => {
+    root.querySelectorAll(".vx-f, .vx-say").forEach((f) => {
+      const on = f.dataset.k === k; f.classList.toggle("on", on); if (!on) return; eager(f);
+      const bar = f.dataset.url && f.closest(".vx-browser"); if (bar) bar.querySelector(".vx-bar span").innerHTML = f.dataset.url;
+    });
+  };
+
+  /* scroll stories: the step in the middle of the screen picks the real screen beside it */
+  document.querySelectorAll("[data-story]").forEach((st) => {
+    const steps = [...st.querySelectorAll(".vx-step")], stick = st.querySelector(".vx-stick");
+    const set = (s) => { steps.forEach((x) => x.classList.toggle("on", x === s)); show(stick, s.dataset.k); };
+    if (steps[0]) set(steps[0]);
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && set(e.target)), { rootMargin: "-45% 0px -45% 0px" });
+    steps.forEach((s) => io.observe(s));
+  });
+
+  /* switches: buttons change the real screen; some also listen to keys while on screen */
+  document.querySelectorAll("[data-sw]").forEach((sw) => {
+    const bs = [...sw.querySelectorAll("[data-go]")];
+    const go = (k) => { bs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.go === k))); show(sw, k); };
+    bs.forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
+    if (!sw.dataset.keys) return;
+    const map = JSON.parse(sw.dataset.keys);
+    new IntersectionObserver(([e]) => sw.classList.toggle("inview", e.isIntersecting), { threshold: 0.35 }).observe(sw);
+    addEventListener("keydown", (e) => {
+      if (!sw.classList.contains("inview") || !sw.closest(".case.open")) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+      if (document.querySelector("div.lb.open")) return;
+      const k = map[e.key] || map[e.key.toLowerCase()]; if (!k) return;
+      e.preventDefault(); e.stopImmediatePropagation(); go(k);
+      const b = bs.find((x) => x.dataset.go === k); if (b) { b.classList.add("hit"); setTimeout(() => b.classList.remove("hit"), 160); }
+    }, true);
+  });
+
+  /* the Osai card opens and closes */
+  document.querySelectorAll(".vx-flip").forEach((f) => f.addEventListener("click", () => { f.classList.toggle("open"); f.setAttribute("aria-pressed", String(f.classList.contains("open"))); }));
 })();
