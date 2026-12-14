@@ -89,3 +89,35 @@
   /* the Osai card opens and closes */
   document.querySelectorAll(".vx-flip").forEach((f) => f.addEventListener("click", () => { f.classList.toggle("open"); f.setAttribute("aria-pressed", String(f.classList.contains("open"))); }));
 })();
+
+/* v37 scroll scenes: --p runs 0..1 through each scene; children [data-i] get .in up to the step and .now on it. */
+(function () {
+  const sc = [...document.querySelectorAll("[data-scrub]")];
+  if (!sc.length) return;
+  let busy = false;
+  const run = () => {
+    busy = false;
+    const vh = innerHeight;
+    sc.forEach((el) => {
+      if (!el.closest(".case.open")) return;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) return;
+      if (!el.dataset.ok) { el.dataset.ok = 1; el.querySelectorAll("img[loading=lazy]").forEach((im) => { im.loading = "eager"; }); }
+      const span = r.height - vh;
+      const p = Math.max(0, Math.min(1, span > 0 ? -r.top / span : 0));
+      el.style.setProperty("--p", p.toFixed(4));
+      const n = +el.dataset.n;
+      if (!n) return;
+      const st = Math.min(n - 1, Math.floor(p * n * 0.999));
+      if (el.dataset.step === String(st)) return;
+      el.dataset.step = st;
+      el.querySelectorAll("[data-i]").forEach((c) => { const i = +c.dataset.i; c.classList.toggle("in", i <= st); c.classList.toggle("now", i === st); });
+    });
+  };
+  const ask = () => { if (!busy) { busy = true; requestAnimationFrame(run); } };
+  document.addEventListener("scroll", ask, true);
+  addEventListener("resize", ask);
+  addEventListener("hashchange", () => setTimeout(run, 900));
+  sc.forEach((el) => { el.dataset.step = "-1"; });
+  setTimeout(run, 900);
+})();

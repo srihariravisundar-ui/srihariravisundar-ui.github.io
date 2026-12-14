@@ -188,7 +188,7 @@ def brief_as(kind, need, done):
                 f'<aside class="b-sum"><p class="b-sum-h">Delivered <span>May&ndash;June 2025</span></p><ul>{tk}</ul><p class="b-sum-t">Handed over <b>Ready to build</b></p></aside></div>')
     if kind == "cues":     # Show Caller: a cue list
         rows = [("STBY", "Need", a, b) for a, b in need] + [(f"Q{i+1:02d}", "Done", a, b) for i, (a, b) in enumerate(done)]
-        li = "".join(f'<li class="rv{" live" if k == "Q01" else ""}"><i>{k}</i><span>{t}</span><b>{a}</b><p>{b}</p></li>' for k, t, a, b in rows)
+        li = "".join(f'<li class="rv{" live" if k == "Q01" else ""}" style="--n:{i}"><i>{k}</i><span>{t}</span><b>{a}</b><p>{b}</p></li>' for i, (k, t, a, b) in enumerate(rows))
         return f'<div class="w b-cues"><div class="b-cues-h"><span>#</span><span>State</span><span>Cue</span><span>Detail</span></div><ol>{li}</ol></div>'
     if kind == "sides":    # OutReach: two people, one app
         a, b = need[:2], need[2:]
@@ -302,6 +302,74 @@ def vres(slug, title, text, extra=""):
     return _sec(slug, "result", "Result", f'<div class="vx-chap vx-res"><div class="w vx-ch rv"><span class="vx-k">Result</span><h3>{title}</h3><p>{text}</p></div>{extra}</div>')
 
 
+# ───────────────────────── scroll scenes (v37) ─────────────────────────
+# A scene is a tall block with a pinned stage; cs.js sets --p (0..1) as you scroll through it,
+# and marks children [data-i] .in / .now by step. Each product uses a different one.
+
+def scene(cls, h, inner, n=0):
+    return f'<div class="sc {cls}" style="--h:{h}" data-scrub data-n="{n}"><div class="sc-in">{inner}</div></div>'
+
+
+def hscroll(steps, ar):
+    """PayDay: the month scrolls sideways."""
+    lab = "".join(f'<span data-i="{i}">{st[1].split(" · ")[-1]}</span>' for i, st in enumerate(steps))
+    pan = "".join(f'<article class="hz-p"><div class="hz-t"><i>{i+1:02d}</i><span class="vx-k">{st[1]}</span><h4>{st[2]}</h4><p>{st[3]}</p></div>'
+                  f'{browser(st[4], st[5] if len(st) > 5 else "", ar)}</article>' for i, st in enumerate(steps))
+    return scene("sc-hz", 4.2, f'<div class="w hz-top"><div class="hz-bar"><b></b></div><div class="hz-lab">{lab}</div></div><div class="hz-track">{pan}</div>', len(steps))
+
+
+def zoom(center, tiles):
+    """Handdy: the screen pulls back into the map of the app."""
+    t = "".join(f'<div class="zm-t" style="--k:{i}"><i>{i+1:02d}</i><b>{a}</b><span>{" · ".join(b)}</span></div>' for i, (a, b) in enumerate(tiles))
+    return scene("sc-zm", 2.6, f'<div class="zm-g">{t[:0]}{t}<div class="zm-c">{center}</div></div>')
+
+
+def stack(items):
+    """Handdy: three people, three cards that stack as you scroll."""
+    c = "".join(f'<article class="stk-c" style="--i:{i}"><div class="stk-tx"><span class="vx-k">{st[1]}</span><h4>{st[2]}</h4><p>{st[3]}</p></div><div class="stk-v">{st[4]}</div></article>' for i, st in enumerate(items))
+    return f'<div class="w stk">{c}</div>'
+
+
+def modes_scrub(modes):
+    """Breakthroughs: the phone holds still while the programme moves under it."""
+    names = "".join(f'<li data-i="{i}"><i>{i+1:02d}</i>{n}</li>' for i, (n, d, k) in enumerate(modes))
+    big = "".join(f'<span data-i="{i}">{n}</span>' for i, (n, d, k) in enumerate(modes))
+    fr = "".join(f'<div class="ms-f" data-i="{i}">{img(f"cs-bt/m-{k}.webp", n + " mode")}</div>' for i, (n, d, k) in enumerate(modes))
+    say = "".join(f'<p data-i="{i}">{d}</p>' for i, (n, d, k) in enumerate(modes))
+    return scene("sc-ms", 4.5, f'<div class="ms-big" aria-hidden="true">{big}</div><div class="w ms-g"><ol class="ms-l">{names}</ol><div class="ms-ph">{fr}</div><div class="ms-say">{say}</div></div>', len(modes))
+
+
+def swipe(items):
+    """Breakthroughs: the event day as a strip you drag through."""
+    c = "".join(f'<figure class="sw-c"><div class="sw-v">{st[4]}</div><figcaption><span class="vx-k">{st[1]}</span><b>{st[2]}</b>{st[3]}</figcaption></figure>' for st in items)
+    return f'<div class="sw" tabindex="0" aria-label="The event day, drag sideways">{c}</div>'
+
+
+def flip_scene(front, back):
+    """Osai: the card opens as you scroll."""
+    return scene("sc-fl", 2.4, f'<div class="fl-card"><span class="fl-f">{img(front, "Outside of the card")}</span><span class="fl-b">{img(back, "Inside of the card")}</span></div>'
+                 '<p class="fl-cap"><span>Outside: the record&rsquo;s art</span><span>Inside: the steps, the key, the recovery phrase</span></p>')
+
+
+def deck(steps, ar):
+    """Osai: the portal screens land one on another, like records on a pile."""
+    tx = "".join(f'<div class="dk-t" data-i="{i}"><i>{i+1:02d}</i><span class="vx-k">{st[1]}</span><h4>{st[2]}</h4><p>{st[3]}</p></div>' for i, st in enumerate(steps))
+    fr = "".join(f'<div class="dk-f" data-i="{i}" style="--i:{i}">{browser(st[4], st[5] if len(st) > 5 else "", ar)}</div>' for i, st in enumerate(steps))
+    return scene("sc-dk", 4, f'<div class="w dk-g"><div class="dk-tx">{tx}</div><div class="dk-st">{fr}</div></div>', len(steps))
+
+
+def checkout(items):
+    """Beacon: the checkout fills its progress as you scroll."""
+    st = "".join(f'<li data-i="{i}"><i>{i+1}</i><div><b>{a}</b><p>{b}</p></div></li>' for i, (a, b, v) in enumerate(items))
+    fr = "".join(f'<div class="co-f" data-i="{i}">{img(v, a)}</div>' for i, (a, b, v) in enumerate(items))
+    return scene("sc-co", 3.6, f'<div class="w co-g"><ol class="co-l"><span class="co-fill"></span>{st}</ol><div class="co-v">{fr}</div></div>', len(items))
+
+
+def drift(a, b):
+    """OutReach: two rows of wireframes slide past each other."""
+    return scene("sc-dr", 2.2, f'<div class="dr-r dr-a">{img(a, "Request flow wireframes")}</div><div class="dr-r dr-b">{img(b, "Browse wireframes")}</div>')
+
+
 # ───────────────────────── PAYDAY ─────────────────────────
 
 def payday(slug):
@@ -335,7 +403,7 @@ def payday(slug):
         _sec(slug, "brief", "Brief", brief_as("ledger", [('Payroll without a platform move', 'Companies already running a basic HCM needed payroll that works beside it, not a switch to a full HR suite.'), ('No wrong salaries', 'Payroll admins needed dated records, a fixed run order and sign-offs, with country rules like GOSI, WPS and PF/ESI built in.'), ('A product to white-label', '4iApps needed one product it could brand for each client and sell, with access controlled down to each menu entry.')], [('Shipped and live', 'PayDay&rsquo;s payroll runs for B2B clients today, white-labelled for each one.'), ('The core of a suite', 'It became the payroll core of Payday Suite, an HR platform for the UAE, the GCC and India.'), ('One system across every screen', 'Setup, run and access patterns repeat across every module, on Minimal UI (MUI) with our own components.'), ('A brand from zero', 'I named the product, drew the logo and designed the four-page sales brochure, leading a small design team.')])),
         chap(slug, "system", "System", "Product thinking", "Set up once. Run every month.",
              "Data flows left to right, and so does the product.", f'<div class="w">{system}</div>'),
-        chap(slug, "screens", "Screens", "The design", "The decisions, on the real screens.", "", story(steps, "browser", ar="1.48")),
+        chap(slug, "screens", "The month", "The design", "A month of payroll, set up to paid.", "Scroll: the screens move in the order an admin meets them.", hscroll(steps, "1.48")),
         chap(slug, "access", "Access", "UX · roles", "Four roles. Access down to each menu entry.",
              "Payroll touches salaries, so access is designed, not assumed. Roles are built from menus, users get dates and a security PIN.", f'<div class="w">{roles}</div>'),
         chap(slug, "brand", "Brand", "Brand", "A name, a logo, a sales story.",
@@ -377,9 +445,8 @@ def handdy(slug):
         chap(slug, "switch", "Me / Team", "Interactive", "One switch: me, or my team.",
              "Every module answers for you or for your whole team with the same switch, on the same screen.", f'<div class="w">{me_team}</div>'),
         _sec(slug, "brief", "Brief", brief_as("versus", [('Order in a sprawl', 'The web app had grown into a plethora of pages with no structure, so people struggled to reach what they came for.'), ('Data that reads at a glance', 'Dense tracking data was shown small and flat; nothing stood out.'), ('Three people, three questions', 'Employees, team managers and admins each needed their own answer first.')], [('The redesign is the live product', 'Handdy runs on this design today, with minor updates since.'), ('Eight modules, one home per feature', 'Every page found a place; inside a module, pages sit as tabs under one filter bar.'), ('Me or my team, everywhere', 'One switch answers every module for the person or the whole team.'), ('Bigger, bolder formats', 'Headline numbers set large, and custom timeline sheets and blocks for reading a week at a glance.')])),
-        chap(slug, "map", "Structure", "Information architecture", "From a sprawl to eight modules.",
-             "Every feature got one home. Inside a module, pages sit as tabs under one filter bar.", sm),
-        chap(slug, "people", "Three people", "The design", "Each person gets their answer first.", "", story(steps, "panel")),
+        chap(slug, "map", "Structure", "Information architecture", "From a sprawl to eight modules.", "Every feature got one home. Keep scrolling and the screen pulls back into the map.", zoom(browser(shot("cs-hd/insights-me.webp", "Insights"), "handdy · Insights", _ar("cs-hd/insights-me.webp")), mods)),
+        chap(slug, "people", "Three people", "The design", "Each person gets their answer first.", "", stack(steps)),
     ]
 
 
@@ -411,9 +478,9 @@ def breakthroughs(slug):
               "Breakthroughs is the A&amp;H community app on iPhone, iPad and Mac: share what changed for you, follow your programme, confirm events. I redesigned it around one idea: the home should know where you are.",
               [("Role", "UI/UX designer"), ("Scope", "App redesign"), ("Platform", "iOS, iPadOS, macOS"), ("Status", "Live")],
               phone(img("cs-bt/v3-home.webp", "The live home"))),
-        chap(slug, "modes", "Nine modes", "Interactive", "Nine modes. One next step.", "Pick a mode and the home changes with it.", f'<div class="w">{mode_sw}</div>'),
+        chap(slug, "modes", "Nine modes", "Product thinking", "Nine modes. One next step.", "Scroll: the home changes with the participant&rsquo;s stage.", modes_scrub(modes)),
         _sec(slug, "brief", "Brief", brief_as("journey", [('Guidance that follows the programme', 'Participants need different things before an event, on the day and months after.'), ('A next step, not a feed', 'The old home was a feed with a button; it couldn&rsquo;t tell anyone what to do next.'), ('A post people can write', 'The app is named after its main post, and sharing a breakthrough had to be easy.')], [('Live on iPhone, iPad and Mac', 'My redesign is the app participants use today.'), ('A home with nine modes', 'The home changes with the participant&rsquo;s stage, with one next step each time.'), ('The event day on the phone', 'RSVP by city and date, a timely nudge, then a token and a live place in the queue.'), ('A post with a shape', 'Old pattern, then new behaviour: two prompts that do half the writing.')])),
-        chap(slug, "day", "Event day", "The design", "The event day, on the phone.", "", story(steps, "plain")),
+        chap(slug, "day", "Event day", "The design", "The event day, on the phone.", "Drag through the day.", swipe(steps)),
         chap(slug, "post", "The post", "UI", "A post with a shape.",
              "The app is named after its main post. A breakthrough has two parts, the old pattern and the new behaviour, so two prompts do half the writing.",
              f'<div class="w vx-one rv">{img("cs-bt/post-pattern.webp", "A breakthrough post")}</div>'),
@@ -445,11 +512,9 @@ def osai(slug):
         vhero(slug, "Album · edition · platform · 2025–26", "A record you own twice.",
               "Pradeep Kumar&rsquo;s album on vinyl. Every copy mints its owner a digital imprint, so the record plays on their phone too. Most buyers had never touched a crypto wallet, so it had to feel as simple as dropping the needle.",
               [("Role", "Experience, UX, web, packaging, art"), ("For", "Pradeep Kumar · Poorvaa"), ("Development", "Zaytrics"), ("Status", "Live")], vinyl),
-        chap(slug, "side-a", "Side A", "Side A · the object", "The card is the manual.",
-             "The steps are printed inside, next to that copy&rsquo;s own key, and the facing page keeps the recovery phrase. Tap the card to open it.",
-             f'<div class="w vx-card-w rv">{card}</div>'),
+        chap(slug, "side-a", "Side A", "Side A · the object", "The card is the manual.", "Scroll to open it. The steps are printed inside, next to that copy&rsquo;s own key; the facing page keeps the recovery phrase.", flip_scene("cs-ok/card-outside.webp", "cs-ok/card-inside.webp")),
         _sec(slug, "brief", "Brief", brief_as("sleeve", [('A record you own twice', 'Pradeep Kumar wanted every vinyl to carry a digital licence that plays on the owner&rsquo;s phone.'), ('Web3 for music fans', 'Most buyers had never used a crypto wallet, and listening had to feel as simple as the record.'), ('Two systems, one path', 'Shopify sells and ships the vinyl; the Internet Computer holds the licence. Buyers had to see one journey.')], [('Edition 1 found its owners', 'Sold online and at listening sessions in Chennai, Bengaluru and Auroville from July 2025.'), ('No wallet, no seed phrase', 'Owners sign in with a passkey and mint with one button, from a QR code or a six-digit key.'), ('Paper to screen, one design', 'The card, the portal, the player, the packaging, the art and the Instagram walkthrough.'), ('Built from my designs', 'Zaytrics developed the platform; I led the experience, UX, web, packaging and art.')])),
-        chap(slug, "side-b", "Side B", "Side B · the screen", "As simple as the card.", "", story(steps, "browser", ar=_ar("cs-ok/player.webp"))),
+        chap(slug, "side-b", "Side B", "Side B · the screen", "As simple as the card.", "", deck(steps, _ar("cs-ok/player.webp"))),
         chap(slug, "roads", "Two roads", "Product thinking", "Two systems, one record.",
              "Shopify sells and ships the vinyl; the Internet Computer holds the licence. The path had to read as one.", f'<div class="w">{roads}</div>'),
         chap(slug, "teach", "Walkthrough", "Content", "Taught on Instagram.", "One action per slide, in the same words as the buttons.",
@@ -484,7 +549,11 @@ def beacon(slug):
               [("Role", "UI/UX designer, freelance"), ("Client", "Beacon Inc"), ("Scope", "Website, IA, formation flow"), ("Delivered", "Figma, decisions PDF, handoff notes")],
               browser(f'<div class="vx-roll" style="--roll:{_roll("bc/home.webp", 1.6)}">{img("bc/home.webp", "The Beacon home page")}</div>', "beacon · Home", "1.6")),
         _sec(slug, "brief", "Brief", brief_as("order", [('Legal words, made answerable', 'Founders forming a US company meet designators, registered agents and addresses right at checkout.'), ('A site of its own', 'Beacon needed an existing template made its own, with 30-plus pages organised.'), ('What happens after paying', 'A formation module to carry the founder past purchase.')], [('A 30-plus page site map', 'Guides grouped by where the founder is: planning, growing or running the business.'), ('A checkout, one question at a time', 'Help where it&rsquo;s asked, two of three addresses prefilled, the total always in view.'), ('A template made theirs', 'A new palette and components across the site.'), ('Handed over in 2&ndash;3 weeks', 'A Figma file for every page, a design-decisions PDF and notes for development.')])),
-        chap(slug, "flow", "The checkout", "Interactive", "Step through the checkout.", "Each step asks one thing, and says why.", f'<div class="w">{flow}</div>'),
+        chap(slug, "flow", "The checkout", "The design", "One legal question at a time.", "Scroll through the checkout.", checkout([
+            ("Name and designator", "Founders rarely know the legal endings, so CORP., INC., LTD. and the rest sit in a list right beside the name.", "cs-bc/designator.webp"),
+            ("Registered agent", "One line on what it is, three ticks on what to know, then the choice.", "cs-bc/agent.webp"),
+            ("Address on record", "A choice of three addresses, two already filled in, so nobody retypes.", "cs-bc/address-record.webp"),
+            ("Extras and total", "A short list with one Add each, and the running total beside every step.", "cs-bc/addons.webp")])),
         chap(slug, "before", "Before / after", "UX", "Four steps on one card, or one question at a time.", "",
              f'<div class="w"><div class="ba"><figure><div class="ba-i">{img("cs-bc/v1-checkout.webp", "Before")}</div><figcaption><b>Before</b>Four steps on one card</figcaption></figure>'
              f'<figure><div class="ba-i">{img("cs-bc/address-record.webp", "After")}</div><figcaption><b>After</b>One question per step, the total beside it</figcaption></figure></div></div>'),
@@ -548,6 +617,5 @@ def outreach(slug):
         chap(slug, "app", "The app", "Interactive", "Four buttons hold the whole app.", "Tap through the screens.", f'<div class="w">{app}</div>'),
         _sec(slug, "brief", "Brief", brief_as("sides", [("Reach help in one tap", "Emergency numbers that call without data, on big, close targets for a stressful moment."), ("Know what to do", "Current disaster news and what to do before it hits."), ("Find where help is needed", "Live relief drives nearby, on a list or on a map."), ("Give without searching", "Volunteer or donate from the drive&rsquo;s own card.")], [('An end-to-end concept', 'Research, structure, wireframes and UI.'), ('Four buttons hold the app', 'News, help, volunteering and the map, one tap each.'), ('Asking, one question per screen', 'Short steps instead of one long form, then the outcome as a list or a map.'), ('Not built', 'It remains a study.')])),
         chap(slug, "map", "Structure", "Information architecture", "Home branches three ways.", "", sm),
-        chap(slug, "wire", "Wireframes", "UX", "Asking for help, one question per screen.", "Short steps instead of one long form, then the outcome as a list or on a map.",
-             f'<div class="w vx-one rv">{img("cs-or/wf-request.webp", "Request flow wireframes")}</div><div class="w vx-one narrow rv">{img("cs-or/wf-browse.webp", "Browse wireframes")}</div>'),
+        chap(slug, "wire", "Wireframes", "UX", "Asking for help, one question per screen.", "Short steps instead of one long form, then the outcome as a list or on a map.", drift("cs-or/wf-request.webp", "cs-or/wf-browse.webp")),
     ]
