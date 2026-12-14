@@ -172,12 +172,25 @@ def chap(slug, sid, label, kicker, title, text="", body="", cls=""):
     return _sec(slug, sid, label, f'<div class="vx-chap {cls}"><div class="w vx-ch rv"><span class="vx-k">{kicker}</span><h3>{title}</h3>{t}</div>{body}</div>')
 
 
+def _size(src):
+    """Width and height of a WebP on disk, read from its header (no Pillow needed, so the build runs anywhere)."""
+    import os, struct
+    with open(os.path.join(os.path.dirname(__file__), "..", "site", "assets", "img", src), "rb") as f:
+        d = f.read(40)
+    kind = d[12:16]
+    if kind == b"VP8X":
+        return 1 + int.from_bytes(d[24:27], "little"), 1 + int.from_bytes(d[27:30], "little")
+    if kind == b"VP8L":
+        b = int.from_bytes(d[21:25], "little")
+        return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+    w, h = struct.unpack("<HH", d[26:30])
+    return w & 0x3FFF, h & 0x3FFF
+
+
 def _ar(src):
     """width / height of a picture on disk, so a frame takes the screen's own shape."""
-    from PIL import Image
-    import os
-    with Image.open(os.path.join(os.path.dirname(__file__), "..", "site", "assets", "img", src)) as im:
-        return f"{im.width} / {im.height}"
+    w, h = _size(src)
+    return f"{w} / {h}"
 
 
 def browser(inner, url="", ar=None):
@@ -200,11 +213,8 @@ def modal(screen, dialog, alt_s, alt_d, w=46):
 
 def _roll(src, ar):
     """How far a tall page scrolls inside a frame of aspect ar, as a share of the page's own height."""
-    from PIL import Image
-    import os
-    with Image.open(os.path.join(os.path.dirname(__file__), "..", "site", "assets", "img", src)) as im:
-        h = im.height / im.width
-    return f"-{(1 - (1 / ar) / h) * 100:.2f}%"
+    w, h = _size(src)
+    return f"-{(1 - (1 / ar) / (h / w)) * 100:.2f}%"
 
 
 def frames(items, start=0):
