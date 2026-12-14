@@ -341,3 +341,32 @@ html[data-theme="light"] .cz :is(.stg, .hl-im, .thm-i, .jr-th, .ba-i, .md-ph, .a
 .cz .sx:has(> .cue:only-child) + .cf { padding-top: 10px; }
 .cz .kb li { grid-template-columns: 112px minmax(0, 1fr); }
 @media (hover: none) { .cz .sc-tip { display: none; } }
+
+/* ── one look for every product: its screens on a rich gradient in its own colour ── */
+.cz .t-lt, .cz .t-dk, .cz .thm figure.t-lt .thm-i, .cz .thm figure.t-dk .thm-i, .cz .ba-i, .cz .md-ph, .cz .an-im {
+  background: radial-gradient(120% 130% at 12% 0%, color-mix(in srgb, var(--acc) 50%, #0b0b0d) 0%, color-mix(in srgb, var(--acc) 18%, #0a0a0c) 50%, #08080a 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.cz .lyr-i, .cz .t-dk .lyr-i { filter: drop-shadow(0 28px 44px rgba(0, 0, 0, .6)) drop-shadow(0 0 1px rgba(255, 255, 255, .16)); }
+.cz .cmp, .cz .t-dk .cmp { filter: drop-shadow(0 28px 44px rgba(0, 0, 0, .6)) drop-shadow(0 0 1px rgba(255, 255, 255, .16)); }
+.cz :is(.thm-i, .ba-i, .md-ph, .an-im, .dk-pill) { --imgsh: drop-shadow(0 16px 28px rgba(0, 0, 0, .6)) drop-shadow(0 0 1px rgba(255, 255, 255, .16)); }
+.cz .cmp-tip, .cz .t-dk .cmp-tip, .cz .t-lt .lyr.pan::after { color: var(--mid); }
+
+/* impact band: the product's weight, first */
+.cz .im-w { padding-top: 76px; }
+.cz .im { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.cz .im div { padding-top: 22px; border-top: 2px solid var(--acc); }
+.cz .im b { display: block; font-weight: 500; font-size: clamp(44px, 5.4vw, 80px); line-height: .92; letter-spacing: -0.055em; color: var(--fg); }
+.cz .im span { display: block; margin-top: 14px; max-width: 22ch; font: 500 11px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
+.cz .im-n { margin: 18px 0 0; font: 500 10.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.cz .im-w + .gl { padding-top: 64px; }
+.cz .sc-st + .im-w { padding-top: 8px; }
+.cz .gl-lede { font-size: clamp(22px, 2.3vw, 31px); }
+@media (max-width: 900px) {
+  .cz .im-w { padding-top: 48px; }
+  .cz .im { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; }
+  .cz .im b { font-size: 46px; }
+  .cz .im-w + .gl { padding-top: 44px; }
+}
+.cz .im b { font-size: clamp(38px, 4vw, 60px); white-space: nowrap; }
+@media (max-width: 900px) { .cz .im b { font-size: 38px; } }
+@media (max-width: 380px) { .cz .im b { font-size: 32px; } }

@@ -32,3 +32,8 @@ Run the checklist in `docs/08-workflow.md`: build OK; no sideways scroll at 390p
 - Pictures get no site radius. Shadows are `drop-shadow` on the wrapper, so they follow the picture's shape. Phones get device corners baked in; a phone crop that stops mid-screen fades out at the bottom.
 - Recipes for every picture are in the session scripts (`refine/make_*.py`): sources are the `.fig` renders (figx), the live captures in `img/pd`, `img/or/renders.webp` and the Show Caller captures.
 - figx renderer fixes (Dec 2026): component-set property defaults, visibility kept when an instance is swapped, video fills drawn from a frame. Older renders had missing icons and stray "caption" text because of these.
+
+## What the case pages say (v32, from Srihari, 14 Dec 2026)
+- Lead with what the product is, why it matters and its impact: real figures in a band at the top, then key features on the real UI, then the outcome.
+- No version numbers, review rounds, iteration logs, design-vs-build checks or process dates on the site.
+- Every product's screens sit on one look: a rich gradient in the product's own colour, whatever the app's own theme.
