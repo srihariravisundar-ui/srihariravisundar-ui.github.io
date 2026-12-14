@@ -1,0 +1,67 @@
+# Design system — keep this look
+
+The site is black, minimal and app-like. Colour comes only from the work itself: each project's images and its one accent colour. Everything else is black, off-white and grey.
+
+## Colour tokens (`site/assets/css/app.css`, `:root`)
+| Token | Value | Use |
+|---|---|---|
+| `--bg` | `#000` | Page background |
+| `--s1` / `--s2` | `#0d0d0d` / `#161616` | Panels, image wells |
+| `--fg` | `#f4f4f2` | Text |
+| `--mid` | `#9a9a96` | Secondary text, labels |
+| `--dim` | `#5c5c58` | Faint labels, counts |
+| `--line` | `#222` | Hairlines and dividers |
+| `--acc` | per project | Each work's one accent, set in `build.py` `shell(…, acc, …)` |
+
+Availability dot: green. Card label "Product" / "Case study": white fill, black text. "Project": dark fill, grey text.
+
+**Light theme**: the black/white switch in the tab bar inverts the whole page with a CSS filter and re-inverts images and video, so the work keeps its real colours. It's stored in `localStorage` as `yaali-theme`. Never hand-code light colours; check light mode after visual changes.
+
+## Type
+- **Inter Tight** (300–600) for everything readable: headings, body, buttons.
+- **JetBrains Mono** (400–700) for labels, metadata, numbers, captions (`.k` class: 11px, uppercase, 0.14em tracking, `--mid`).
+- **Raleway** is loaded only for the OutReach case study (its own brand type).
+- Big titles: weight 500, tight tracking (−0.04 to −0.06em), line-height 0.86–1.05.
+- Body: 16px / 1.6. Lead paragraphs: 17–22px.
+- An earlier pixel/Silkscreen direction was dropped. Don't bring it back unless I ask.
+
+## Layout
+- Max width 1240px (`.wrap`), side gutter `max(20px, safe-area)`.
+- Seamless and edge-to-edge: **no rounded corners in layout blocks** (`case.css` forces radius 0). Exceptions: phone mock-ups, the turntable, live prototypes, the pill-shaped tab bar, chips and buttons.
+- No boxed frames around sections. Separate with space and 1px `--line` hairlines.
+- Grids collapse to one column on phones. Lists people compare (Work, Selected work) stay as vertical grids on phones, never sideways scrollers.
+
+## Components (names as in the code)
+- **Floating tab bar** (`.tabs`): Home · Work · Playground · About · CV↓ · theme switch, with a white pill that springs to the active tab. Hidden inside a work page; a × button (`.c-close`) goes back.
+- **Top-left mark** "YAALI" and top-right "● Taking on work".
+- **Hero**: the interactive Yaali logo (`#logo` canvas): characters assemble into the drawing, hover dissolves it, a tap sends a shockwave, scrolling scatters it into characters, a few characters flicker. Under it: name (mono, spaced), role, "Art that works.", buttons "See work" and "Résumé PDF". `logo-grid.js` holds a pre-measured copy of the logo shape so it still draws when the browser blocks reading the image (as in the claude.ai preview).
+- **Work card** (`.card`): cover image (16:10) with the work's white logo bottom-left if we have one, label chip, kind · year (mono), title, one-line summary, role. `.big` variant on Home.
+- **Work page header** (`.c-cover`): full-bleed cover dimmed, label + kind, logo if any, title, one line, then a sticky section nav (`.c-nav`) with a progress line.
+- **Fact strip / ledger** (`intro()` in `cases.py`): role, company/client, when, platforms, scope, built on, live link.
+- **Notes** (`notes()`): numbered decisions or details. Use numbers only when it's a real sequence or list.
+- **Media**: `mosaic` (row-packed gallery), `strip`, `band` (full-bleed image), `split` (image + text), `scroller` (a tall page you scroll inside a frame), `flow` (numbered screen sequence, scrolls sideways), lightbox on click.
+- **Live rebuilds**: OutReach app, Osai Kekkudho turntable, card and mint flow, Show Caller cue list (press Space), PK Final instrument. These are the site's signature. Prefer an interactive rebuild over a flat image when the work was interactive.
+- **Timeline** (Home): roles as bars on a 2016→now axis, work placed on the years it ran, each linking to its page. On phones it becomes a list.
+- **Playground**: three sections (Mobile UI, Web, Live visuals) of real screens, plus the playable ISF shader gallery with a full-screen stage and generated controls.
+- **Footer** on every screen: "Let's make something together", email as text with a Copy button.
+
+## Motion
+- Easing: `--ease: cubic-bezier(.22,.9,.22,1)`; springy UI (tab pill): `--spring: cubic-bezier(.2,1.3,.4,1)`.
+- Sections reveal gently on scroll (`.rv` → `.in`). Content must still be readable if nothing animates.
+- Work pages slide in like app screens.
+- Respect `prefers-reduced-motion` everywhere.
+
+## Shaders
+- `isf.js` runs my ISF `.fs` files unchanged through one shared WebGL2 context, so many tiles can run at once; only visible tiles render.
+- Single-pass ISF only. Multi-pass PK show shaders aren't supported.
+- Use: Playground gallery and stage, Playground header. Not behind the Home hero, and not on product or case pages.
+- Only shaders I confirm are mine get presented as mine.
+
+## Logos
+- White, single-colour PNGs with transparency in `assets/img/logo/` (payday, beacon, osai, handdy, poorvaa, zaytrics, ttn).
+- To add one: get the cleanest source (SVG/PDF/large PNG), turn it into a white silhouette with transparency, trim it, keep it at most 160px tall, save as PNG.
+
+## Don'ts
+- No cream backgrounds, gradients as decoration, emoji, rounded cards everywhere, or stock illustrations.
+- No numbered "01/02/03" decoration unless it's a real sequence.
+- No fake mock-ups (phones on desks, laptops in cafés). Show the real screens.

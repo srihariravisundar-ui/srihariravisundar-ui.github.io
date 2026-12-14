@@ -1,0 +1,31 @@
+# Roadmap and open questions
+
+## Status (4 Dec 2026)
+Preview v26. Home rebuilt: full-screen logo scatter; What I do (icons, arrows into a filtered Work list) above Selected work; Selected work = PayDay, Osai Kekkudho, Breakthroughs, Handdy as small cards plus a big "All work" door; More work as a drifting carousel; timeline with the work inside each role (Handdy as its own role); Worked with = real collaborators only; a warmer About with just the résumé; contact with email, Instagram and LinkedIn on every screen. Breakthroughs and Handdy now have case studies with real screens.
+
+## Next, in order
+1. **PayDay**: rewritten 3 Dec 2026 as a UX case study (preview v24): business, roles, sequential run, dashboard reasoning. Still open: which live screens are approved, team size, numbers or feedback, tablet/phone screens, spelling. Optional exports: accordion vs stepper, task flow, roles screens. Next: the résumé, which reads as non-UX (see chat 3 Dec).
+2. **Osai Kekkudho**: confirm my role vs Zaytricks, fix the numbers, add portal screens and packaging explorations.
+3. **Show Caller**: add real photos or video from a show.
+4. **Handdy**: case study up (v26). Add a before/after if the old UI exists; confirm it shipped.
+5. **Breakthroughs app**: case study up (v26). Add the journey maps and an earlier version for the "why"; confirm shipped, role, dates.
+6. **Beacon**: formation module screens (permission confirmed 14 Dec 2026).
+7. **PK Final**: decide on the "Case study" label, add show video.
+8. **PK Live**: confirm the Europe tour countries, pick the best photos.
+9. **OutReach, Antano & Harini, Identities, Covers, Photography, Architecture**: tighten.
+10. **Go live**: GitHub repo + Pages, custom domain (optional), per-work HTML pages for search engines, sitemap.xml.
+11. **Portfolio PDF**: a downloadable PDF of the full archive (also the "Ask for the full portfolio" option on About).
+12. **Games**: add the Unity metroidvania (and later the RPG and card game) as soon as there's something to show: key art, devlog or a playable build.
+
+## Open questions for Srihari
+1. Title: keep "UI/UX & Experience Designer", or "Product & Experience Designer"?
+2. PayDay: team size; any numbers or client feedback; which captured screens my PM approved; "PayDay" or "Payday"; what I'd do next.
+3. Osai Kekkudho: my part in album art, sleeve, card, site, portal UX, walkthrough, sessions; did Zaytricks build from my designs; is the spelling Zaytricks or Zaytrics; correct sales numbers (488 vs 273 + 167 = 440); Edition 2 status; session cities; are the Blender packaging variants for this album?
+4. Handdy: what it monitors, who uses it, did the redesign ship.
+5. Breakthroughs and B!G Education: shipped or not, my role, dates.
+6. Beacon: was it built? (permission to show confirmed 14 Dec 2026)
+7. Which of the 18 shaders are fully mine?
+8. Are the LMS screens, the Kaizen logo system and the Satya storyboards mine?
+9. Social links: LinkedIn and Instagram are on the site (v26). Behance?
+10. Should the public résumé PDF include my phone number?
+11. GitHub username and repo name; do I want a custom domain?

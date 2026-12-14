@@ -1,0 +1,25 @@
+# CLAUDE.md — Yaali portfolio
+
+Portfolio website of Srihari Ravisundar (Yaali), UI/UX & Experience Designer. Read `docs/` before changing anything. Start with `docs/02-brief-and-positioning.md`, `docs/03-design-system.md` and `docs/05-work-catalogue.md`.
+
+## Build
+```
+cd build && python3 build.py ../site      # prints "built N"
+```
+- Generated: `site/index.html` (full page) and `site/page.html` (body only). Never hand-edit them; edit `build/*.py` and `site/assets/**` instead.
+- Content lives in `build/cases.py` (helpers + most work pages) and `build/live.py` (interactive rebuilds). Site structure, labels, Home, Work, Playground, About, timeline and `<head>` are in `build/build.py`.
+- CSS: `app.css` → `case.css` → `live.css` → `home.css` → `site.css` (load order matters; put new overrides in `site.css`).
+
+## Rules
+- Keep the design: black, minimal, app-like, Inter Tight + JetBrains Mono, floating tab bar, no rounded corners in layout blocks, colour only from the work.
+- Never invent facts about the work. Items marked *(confirm)* in `docs/05-work-catalogue.md` are unconfirmed. Ask Srihari.
+- Labels: Product = shipped (PayDay, Osai Kekkudho, Show Caller, Handdy); Case study = in depth, not confirmed live (Beacon, OutReach); Project = the rest.
+- Copy: warm, plain, specific; follow `docs/06-writing-voice.md`. No job-seeking lines.
+- Shaders: Playground only, through the shared `isf.js` context. Never a second WebGL context, never behind the Home hero.
+- Anything that reads image pixels needs a fallback (see `logo-grid.js`), because the claude.ai preview can block canvas read-back.
+- Images: .webp, quality 76–84, sized for their slot.
+- Never open `D:\_PRIVATE…` or `Pradeep Kumar\00 Admin\Pradeep - ID & Tax Documents`. Never publish pricing, salaries, employee data, or Pann before its release.
+- Feedback to Srihari: be highly critical, plain and short.
+
+## Before publishing
+Run the checklist in `docs/08-workflow.md`: build OK; no sideways scroll at 390px; logo works; filters work; light theme OK; no unconfirmed facts; no private material.
