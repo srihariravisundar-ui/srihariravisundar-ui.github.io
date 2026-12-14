@@ -34,6 +34,7 @@ Run the checklist in `docs/08-workflow.md`: build OK; no sideways scroll at 390p
 - figx renderer fixes (Dec 2026): component-set property defaults, visibility kept when an instance is swapped, video fills drawn from a frame. Older renders had missing icons and stray "caption" text because of these.
 
 ## What the case pages say (from Srihari, 14 Dec 2026)
-- Lead with what the product is (informed by what's live today), then a "My part" band: what Srihari did on that project by discipline (product, UX, UI, usability, brand, build; different per project). Sales figures stay off. Each page has one click-through explorer of the real screens.
-- No version numbers, review rounds, iteration logs, design-vs-build checks or process dates on the site.
-- Every product's screens sit on one look: a rich gradient in the product's own colour, whatever the app's own theme.
+- Short design stories, not reports: a hero line with the design problem, two sentences on the product (informed by what's live today), one row of facts.
+- Then 4–6 beats, each one design decision: a small label naming the kind of design (product thinking, UX, UI, usability, IA, brand), a big headline, one or two sentences, and the work shown big. His role is woven into the beats; no "My part" or role boxes.
+- No sales figures, version numbers, review rounds or process logs. Click-throughs only where they help (modes, people, checkout steps).
+- Every product's screens sit on one look: a rich gradient in the product's own colour.
