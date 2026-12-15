@@ -1,23 +1,9 @@
 # Roadmap and open questions
 
-## Status (15 Dec 2026, v31)
-Every work page rebuilt with its own presentation (build/v31.py, v31.css, v31.js), from Srihari's notes of 15 Dec:
-- PayDay: no "white-label"; payroll for any company, plugs into any HR system. System map (click a part, see the screen), four role personas + research, setup steps, guidance built in, the monthly run, accessibility via Echo, components, brand gallery.
-- Handdy: freelance; the IA re-sort (pages fly into 8 categories), roles view, design system (palette, chips), timesheet rounds, modules.
-- Beacon: the ten-screen registration path, home page as a scroll-through argument, two layouts, site map. No "in progress" mention.
-- Breakthroughs: CTD → uP! → B!G ladder and upgrade cards, journey maps (pan/zoom), modes, event mode step by step, watch & listen (EiFlix and Solar Voice as planned), OPNB, Scrum + live events with the scenario blueprints. Dark/light compare removed.
-- Antano & Harini: funnel science (Attract, Convert, Ascend, Trust), anatomy of the CTD page as a scroll-through, Antano Solar John's site.
-- OutReach: two sides (need help / want to help), research as principles, structure maps, screens. PDF cut-outs removed.
-- Standby (was Show Caller): modular, key demo, read in a second, built for live, ran the Chennai show.
-- Atlas (was PK Final): playable instrument with the PK Trio sheet and title, load your own sprite sheet, template download, eight iPad pages, setup per show.
-- Osai Kekkudho: spinning record with Side A / B labels and track lists, jacket front/back/inside, the folding card, minting steps, why ICP, sessions and projection, website, jacket credits.
-- PK Live: no-LED approach, professional copy, PK Trio chapter now shows the trio's sheet and title (the wrong photo is gone).
-- Site-wide: keyboard shortcuts (? J K 1–9 W P A H T, ← →), section rail, buttons that lean toward the pointer.
-- Playground: Bangalore Maharanis updated to the final logo files (shield, motif, one colour); PayDay, Echo and Osai identity groups added; Project Kulam cut to four photos.
+## Status (14 Dec 2026, v31)
+- v31: every product page has its own structure (see docs/04). Every picture is whole, with its real corners; names in Handdy tables, the brochure phone number and early Osai card keys are blurred.
 
-Open after v31: confirm Samanvii's part vs Record Industry (jacket says mastered and pressed in Haarlem); confirm "close to 1,000 copies"; Standby's views on other screens (the README on D: says no timecode/network: is there a newer build?); packaging credit (jacket credits Ghana N.B.); "EIS participants" wording for Breakthroughs.
-
-## Status (14 Dec 2026, v30)
+## Earlier status (14 Dec 2026, v30)
 Domain: srihariravisundar.com (Hostinger DNS: four A records to GitHub Pages, www CNAME to srihariravisundar-ui.github.io; custom domain set in the repo's Pages settings). Product pages rebuilt around the journey: Overview → Problem → Journey (every stage: what the person does, needs, and what the design does) → Key moments (what they need, what the design does, why it works, on a composed shot) → Outcome (what changed, for whom) → Process. PayDay corrected: master data is imported from the client's HRMS or created new. Phone fixes: highlights as a list, journey down the page, wide captures pan sideways, wide before/afters stack.
 
 ## Status (14 Dec 2026, v29)

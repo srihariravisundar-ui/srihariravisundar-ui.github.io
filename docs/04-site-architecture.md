@@ -25,7 +25,7 @@ Every work page ends with "Next product/case study/project", "All work" and "Ré
 8. Footer.
 
 ## Templates
-- **Product / Case study** (`cs.py`, v30): header → Overview (summary, facts, three highlights) → The problem (+ who it's for) → The journey (lanes of stages: does / needs / design, linking to key moments) → Key moments (what they need, what the design does, why it works, on a composed shot or drag-to-compare) → Outcome (what changed, for whom; real numbers only) → How it got there → next.
+- **Product / Case study** (`cs.py`, v31): each page has its own shape. PayDay: overview → the system (data-flow map) → roles and access → four patterns → dated decision log → launch → outcome. Handdy: overview → redesign principles → the eight-module map → three people, three questions → timesheet iteration log → outcome. Breakthroughs: overview → the post format → nine modes (click-through switcher) → event day → before/after → wireframe notes → outcome. Osai Kekkudho: overview → Side A (the object) → Side B (the screen) → two roads → liner notes. Beacon: overview → before/after checkout → friction audit table → the site map → palette → handoff. Show Caller: a run sheet (Standby, Preset, Go 1–4, Clear), with a keycap map; Space steps to the next section. OutReach: overview → the gap and goals → two sides → structure → wireframes → outcome.
 - **Project**: header → context in under 60 words + small fact strip → the work, big → credits → next. No invented process.
 
 ## Routing

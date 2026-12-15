@@ -63,7 +63,7 @@ def pk_live(slug):
         ("04", "Jul 2026", "Kuala Lumpur", "KLCC Plenary Hall", "pk/kl-front.webp", "A stage for a full orchestra and the band", "kualalumpur"),
         ("05", "20 Sep 2026", "Chennai", "The Music Academy", "pk/chn-banner.webp", "Nine backlit panels at home", "chennai"),
         ("06", "Oct 2026", "Europe tour", "Switzerland · France · Germany · Ireland · Netherlands", "pk/eu-de-2.webp", "A stage that packs into luggage", "europe"),
-        ("07", "31 Oct 2026", "Amsterdam", "PK Trio", "pk/trio-ams.webp", "Live visuals for the trio", "trio"),
+        ("07", "31 Oct 2026", "Europe", "PK Trio", "v31/at/trio-title.webp", "Live visuals for the trio", "trio"),
     ]
     tour = '<div class="tour">' + "".join(
         f'<a class="stop rv" href="#{slug}" data-to="#{slug}-{sid}" style="--img:url(../img/{im})"><span class="cd">{no}<span>{d}</span></span><span class="vn">{city}<span>{venue}</span></span><span class="ds">{txt}</span></a>'
@@ -98,16 +98,16 @@ def pk_live(slug):
         band("pk/eu-de-2.webp", '<div class="rv"><span class="lbl">Show 06 · October 2026</span><h3>Europe tour</h3><p class="venue">Switzerland · France · Germany · Ireland · Netherlands</p>'
              '<p class="did">Stage design for the whole tour · panel art · tour posters · cue lists</p>'
              '<p class="t">The panels had to travel with us by plane and by road, so I redesigned the frames. Each one is six hinged 0.9 m pieces that fold into a single bundle and lock together on site. '
-             'For Europe I painted a forest, and in Dublin we ran the show from my Show Caller cue screen.</p></div>')
+             'For Europe I painted a forest, and in Dublin we ran the show from my Standby cue screen.</p></div>')
         + split("pk/eur-painting-3.webp", head("Made to travel", "Six pieces, one bundle.", "We built and tested everything in Chennai before we left, so the stage looked the same every night instead of depending on what each city could rent.")
             + '<div class="fold rv" data-fold aria-hidden="true">' + "".join(f'<i style="--k:{k}"></i>' for k in range(6)) + '</div><div class="fold-cap"><span>5.4 m frame</span><span>→ 0.9 m bundle</span></div>', flip=True)
         + mosaic([("pk/eu-ch-2.webp", "Switzerland", ""), ("pk/eu-de-1.webp", "Germany, soundcheck", ""), ("pk/eu-concert.webp", "Germany, 17 Oct", ""), ("pk/eu-de-3.webp", "Forest panels", ""), ("pk/eu-painting.webp", "Painting the forest", ""), ("pk/eu-dublin-screen.webp", "Dublin screen art", ""),
                   ("pk/eu-ch-1.webp", "Switzerland, under the lights", ""), ("pk/eu-poster.webp", "Tour poster", ""), ("pk/eu-panelart.webp", "Panel art", "")])))
-    S.append(show(slug, "trio", "PK Trio", "07", "31 Oct 2026", "PK Trio", "Amsterdam",
-        "pk/trio-ams.webp", "Live visuals",
-        "The last show of the tour was the trio, and I went back to where I started: playing live visuals. I used PK Final, the instrument I built in Resolume and played from an iPad. "
+    S.append(show(slug, "trio", "PK Trio", "07", "31 Oct 2026", "PK Trio", "Europe",
+        "v31/at/trio-title.webp", "Live visuals",
+        "The last show of the tour was the trio, and I went back to where I started: playing live visuals. I used Atlas, the instrument I built in Resolume and played from an iPad. "
         "There's a playable version of it in its own case study.",
-        [("pk/trio-ipad.webp", "The iPad layout"), ("rig/demo-1.webp", "PK Final"), ("rig/demo-3.webp", "PK Final")]))
+        [("pk/trio-ipad.webp", "The iPad layout"), ("rig/demo-1.webp", "Atlas"), ("rig/demo-3.webp", "Atlas")]))
     S.append(sec(slug, "thanks", "Thanks", '<div class="w pad" style="padding-bottom:96px">' + head("Thank you", "Made with a lot of people.") + '<div style="height:28px"></div>'
         + credits([("Pradeep Kumar", ""), ("Kalyani Nair", ""), ("Ashwin Suresh", ""), ("Tapass Naresh", ""), ("Rithu Vysakh", ""), ("Rahul Vanamali", ""), ("Satyajeet Sanju", ""), ("Laxman Arvind", ""), ("Amrit Kishan", ""), ("Jhanu Chanthar", "")])
         + '<div style="height:20px"></div>' + credits([("Poorvaa Productions", "producer"), ("Phase Four Architects", "Coimbatore stage"), ("1st Bench Productions", "Singapore")]) + "</div>"))
