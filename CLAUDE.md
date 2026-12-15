@@ -8,14 +8,14 @@ cd build && python3 build.py ../site      # prints "built N"
 ```
 - Live at https://srihariravisundar.com (GitHub Pages custom domain; DNS at Hostinger). The old srihariravisundar-ui.github.io address redirects there.
 - Generated: `site/index.html` (full page) and `site/page.html` (body only). Never hand-edit them; edit `build/*.py` and `site/assets/**` instead.
-- Content lives in `build/cs.py` (the seven product and case-study pages, one shared UX case-study template), `build/cases.py` (helpers + the project pages) and `build/art.py` (Playground art and shader names). Site structure, labels, Home, Work, Playground, About, timeline and `<head>` are in `build/build.py`.
-- CSS: `app.css` → `case.css` → `live.css` → `home.css` → `site.css` → `cs.css` (load order matters; case-study styles live in `cs.css`, other overrides in `site.css`).
-- Case-study pictures are crops of real elements (`site/assets/img/cs-*`), rendered from the local .fig files or captured from the running app. Never show a whole screen when an element makes the point, and never rebuild a product's UI in HTML.
+- Content lives in `build/v31.py` (every work page except Architecture: each one has its own presentation, built from shared parts), `build/cases.py` (helpers, `show()` chapters, Architecture) and `build/art.py` (Playground art and shader names). `build/cs.py` is the older v30 template, no longer used. Site structure, labels, Home, Work, Playground, About, timeline and `<head>` are in `build/build.py`.
+- CSS: `app.css` → `case.css` → `live.css` → `home.css` → `site.css` → `cs.css` → `v31.css` (load order matters; the work pages live in `v31.css`, scoped `.pg-<slug>`). JS: `v31.js` holds the selectors (steps, tabs, system map), pan/zoom maps, scroll-through pages, the page pieces (vinyl, folding card, IA sort, key demo, Atlas instrument) and the keyboard shortcuts, section rail and button motion.
+- Pictures are real: rendered from the local .fig files (renderer kept in `_working/figr`: `node rend.js <unzipped fig> <out> id=name`, then `shot.py`), the print files or captures. New ones live in `site/assets/img/v31/<work>/`. Names of real people are hidden (`REDACT=names.txt`), participants' photos blurred (`BLURIMG=all,<keep hashes>`). Never show a whole screen when an element makes the point, and never rebuild a product's UI in HTML.
 
 ## Rules
 - Keep the design: black, minimal, app-like, Inter Tight + JetBrains Mono, floating tab bar, no rounded corners in layout blocks, colour only from the work.
 - Never invent facts about the work. Items marked *(confirm)* in `docs/05-work-catalogue.md` are unconfirmed. Ask Srihari.
-- Labels: Product = shipped (PayDay, Osai Kekkudho, Breakthroughs, Handdy, Show Caller); Case study = in depth, not confirmed live (Beacon, OutReach); Project = the rest.
+- Labels: Product = shipped (PayDay, Osai Kekkudho, Breakthroughs, Handdy, Standby); Case study = in depth (Beacon, OutReach); Project = the rest (PK Live, Atlas, Antano & Harini, Architecture). Show Caller is now **Standby** (#standby) and PK Final is now **Atlas** (#atlas); old addresses redirect.
 - Art (illustration, posters, covers, identities, photography) lives in Playground, in `build/art.py`. Never crop a piece; every piece gets a title and, where known, who it was for and the year.
 - Copy: warm, plain, specific; follow `docs/06-writing-voice.md`. No job-seeking lines.
 - Shaders: Playground only, through the shared `isf.js` context. Never a second WebGL context, never behind the Home hero.

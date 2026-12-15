@@ -71,9 +71,21 @@ COVERS = [
 ]
 
 IDENTITY = [
+    ("Bangalore Maharanis", "Team identity for a pickleball side: a queen mid-swing inside a shield, the mark on its own, and a one-colour version. 2025.", [
+        ("id/maharanis.webp", "Bangalore Maharanis", "Logo · 2025"), ("id/maharanis-motif.webp", "Bangalore Maharanis", "The motif"),
+        ("id/maharanis-white.webp", "Bangalore Maharanis", "One colour")]),
+    ("PayDay", "Name, logo and launch material for 4iApps' payroll product, 2025.", [
+        ("pd/brochure-1.webp", "PayDay", "Brochure cover"), ("pd/brochure-3.webp", "PayDay", "Brochure, modules"),
+        ("v31/pd/g-teams.webp", "PayDay", "Video-call background"), ("v31/pd/g-ai.webp", "PayDay", "Launch post")]),
+    ("Echo", "The design system I wrote for 4iApps: vision, principles, accessibility, colour and type. 2024–25.", [
+        ("v31/pd/echo-open.webp", "Echo", "Cover"), ("v31/pd/echo-vision.webp", "Echo", "Vision"),
+        ("v31/pd/echo-color.webp", "Echo", "Colour"), ("v31/pd/echo-type-1.webp", "Echo", "Typography")]),
+    ("Osai Kekkudho", "The album's identity: typewriter lettering, a leaf-green centre label and a folded card. 2025.", [
+        ("v31/ok/label-a.webp", "Osai Kekkudho", "Centre label, Side A"), ("v31/ok/card-front.webp", "Osai Kekkudho", "Digital imprint card"),
+        ("v31/ok/card-inside.webp", "Osai Kekkudho", "Card, inside")]),
     ("Marks", "Each one starts from something the client already has: a sound, a place or a team.", [
         ("id/ttn.webp", "TTN Music", "Logo · 2026"), ("id/skratlabs.webp", "Skratlabs", "Logo · 2026"),
-        ("id/maharanis.webp", "Bangalore Maharanis", "Logo · 2025"), ("id/8-ounces.webp", "8 Ounces", "Logo"),
+        ("id/8-ounces.webp", "8 Ounces", "Logo"),
         ("id/blink.webp", "Blink Fitness", "Logo · Manipal"), ("id/van-to-nirvana.webp", "Van to Nirvana", "Logo"),
         ("id/design-quotient.webp", "Design Quotient", "Logo")]),
     ("Print", "", [
@@ -84,10 +96,7 @@ IDENTITY = [
 PHOTO = [
     ("Project Kulam", "A band shoot in one day: the garden in daylight, then the studio under coloured lights. May 2022.", [
         ("ph/kulam-sdim7822.webp", "Project Kulam", "The band"), ("ph/kulam-dsc06392.webp", "Project Kulam", "Guitar"),
-        ("ph/kulam-sdim7662.webp", "Project Kulam", "The garden"), ("ph/kulam-sdim7722.webp", "Project Kulam", "From above"),
-        ("ph/kulam-sdim7852.webp", "Project Kulam", "Drums, pink"), ("ph/kulam-dsc06492.webp", "Project Kulam", "Studio"),
-        ("ph/kulam-sdim7864.webp", "Project Kulam", "Drums, amber"), ("ph/kulam-dsc06521.webp", "Project Kulam", "Studio guitar"),
-        ("ph/kulam-sdim7887.webp", "Project Kulam", "Drums, blue")]),
+        ("ph/kulam-sdim7852.webp", "Project Kulam", "Drums, pink"), ("ph/kulam-dsc06492.webp", "Project Kulam", "Studio")]),
     ("DMT with DPT", "A workshop at Backyard Café.", [
         ("ph/dmt-dsc06745.webp", "DMT with DPT", "Backyard Café"), ("ph/dmt-dsc06904.webp", "DMT with DPT", "Facilitator"),
         ("ph/dmt-dsc06913.webp", "DMT with DPT", "Circle"), ("ph/dmt-dsc06756.webp", "DMT with DPT", "Group")]),
@@ -107,7 +116,7 @@ SECTIONS = [
     ("pg-illustration", "Illustration", "The sketchbook: places, characters and pattern.", ILLUSTRATION),
     ("pg-posters", "Posters", "Show posters, and the series I make for myself.", POSTERS),
     ("pg-covers", "Covers &amp; key art", "Album art, sleeves and release kits for musicians.", COVERS),
-    ("pg-identity", "Identity &amp; print", "Logos, packaging and print.", IDENTITY),
+    ("pg-identity", "Identity &amp; print", "Logos, brands, design systems, packaging and print.", IDENTITY),
     ("pg-photo", "Photography", "Bands, workshops, food and products.", PHOTO),
 ]
 
